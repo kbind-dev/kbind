@@ -38,8 +38,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 	"sigs.k8s.io/controller-runtime/pkg/source"
 
-	"github.com/kbind-dev/kbind/v2/engine/mapper"
 	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
+	"github.com/kbind-dev/kbind/v2/engine/mapper"
 )
 
 const (

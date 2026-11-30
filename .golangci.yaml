@@ -91,7 +91,7 @@ formatters:
       sections:
         - standard
         - default
-        - prefix(github.com/kbind)
+        - prefix(github.com/kbind-dev)
         - blank
         - dot
       custom-order: true

@@ -38,11 +38,11 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 	"sigs.k8s.io/yaml"
 
+	catalogv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/catalog/v1alpha1"
+	iamv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/iam/v1alpha1"
 	"github.com/kbind-dev/kbind/v2/backend/auth"
 	"github.com/kbind-dev/kbind/v2/backend/gateway/api"
 	"github.com/kbind-dev/kbind/v2/backend/issuer"
-	catalogv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/catalog/v1alpha1"
-	iamv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/iam/v1alpha1"
 )
 
 // errGone marks a pickup token that is used, expired or unknown.

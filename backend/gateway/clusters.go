@@ -25,9 +25,9 @@ import (
 	coordinationv1 "k8s.io/api/coordination/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/kbind-dev/kbind/v2/backend/gateway/api"
 	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
 	iamv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/iam/v1alpha1"
+	"github.com/kbind-dev/kbind/v2/backend/gateway/api"
 )
 
 // heartbeatGrace is how many missed lease durations still count as live.

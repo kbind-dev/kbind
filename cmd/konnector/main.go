@@ -35,11 +35,11 @@ import (
 	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 	mcmanager "sigs.k8s.io/multicluster-runtime/pkg/manager"
 
+	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
 	"github.com/kbind-dev/kbind/v2/engine/binding"
 	"github.com/kbind-dev/kbind/v2/engine/connection"
 	"github.com/kbind-dev/kbind/v2/engine/provider"
 	syncengine "github.com/kbind-dev/kbind/v2/engine/sync"
-	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
 )
 
 var scheme = runtime.NewScheme()

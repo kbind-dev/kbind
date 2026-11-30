@@ -41,15 +41,15 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/log/zap"
 	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 
+	catalogv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/catalog/v1alpha1"
+	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
+	iamv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/iam/v1alpha1"
 	"github.com/kbind-dev/kbind/v2/backend/auth"
 	"github.com/kbind-dev/kbind/v2/backend/gateway"
 	"github.com/kbind-dev/kbind/v2/backend/issuer"
 	"github.com/kbind-dev/kbind/v2/backend/reaper"
 	"github.com/kbind-dev/kbind/v2/pkg/konnectorinstall"
 	"github.com/kbind-dev/kbind/v2/pkg/servicecrds"
-	catalogv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/catalog/v1alpha1"
-	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
-	iamv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/iam/v1alpha1"
 	"github.com/kbind-dev/kbind/v2/web"
 )
 
