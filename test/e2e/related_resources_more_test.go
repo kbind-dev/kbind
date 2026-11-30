@@ -27,8 +27,8 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	corev1alpha1 "github.com/kbind/kbind/sdk/apis/core/v1alpha1"
-	"github.com/kbind/kbind/test/e2e/framework"
+	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
+	"github.com/kbind-dev/kbind/v2/test/e2e/framework"
 )
 
 // setupWidgetRelatedBinding creates the demo Connection (CRD schema source) and a

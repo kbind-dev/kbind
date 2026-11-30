@@ -23,9 +23,9 @@ import (
 	apimeta "k8s.io/apimachinery/pkg/api/meta"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	"github.com/kbind/kbind/backend/gateway/api"
-	catalogv1alpha1 "github.com/kbind/kbind/sdk/apis/catalog/v1alpha1"
-	corev1alpha1 "github.com/kbind/kbind/sdk/apis/core/v1alpha1"
+	catalogv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/catalog/v1alpha1"
+	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
+	"github.com/kbind-dev/kbind/v2/backend/gateway/api"
 )
 
 // handleCatalog lists the Exports and Collections visible to the caller.

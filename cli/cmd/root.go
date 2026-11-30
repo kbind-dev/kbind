@@ -22,7 +22,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/kbind/kbind/cli"
+	"github.com/kbind-dev/kbind/v2/cli"
 )
 
 // Version is stamped via -ldflags at release time.

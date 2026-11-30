@@ -38,8 +38,8 @@ import (
 	mcmanager "sigs.k8s.io/multicluster-runtime/pkg/manager"
 	"sigs.k8s.io/multicluster-runtime/pkg/multicluster"
 
-	"github.com/kbind/kbind/engine/remote"
-	corev1alpha1 "github.com/kbind/kbind/sdk/apis/core/v1alpha1"
+	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
+	"github.com/kbind-dev/kbind/v2/engine/remote"
 )
 
 var _ multicluster.Provider = &ConnectionProvider{}

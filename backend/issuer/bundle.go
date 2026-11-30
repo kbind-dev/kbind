@@ -27,8 +27,8 @@ import (
 	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	corev1alpha1 "github.com/kbind/kbind/sdk/apis/core/v1alpha1"
-	iamv1alpha1 "github.com/kbind/kbind/sdk/apis/iam/v1alpha1"
+	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
+	iamv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/iam/v1alpha1"
 )
 
 // KonnectorNamespace is the consumer-side namespace the konnector runs in and

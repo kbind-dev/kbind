@@ -44,17 +44,17 @@ import (
 	ctrlconfig "sigs.k8s.io/controller-runtime/pkg/config"
 	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 
-	"github.com/kbind/kbind/backend/auth"
-	"github.com/kbind/kbind/backend/gateway"
-	"github.com/kbind/kbind/backend/issuer"
-	"github.com/kbind/kbind/backend/reaper"
-	"github.com/kbind/kbind/cli"
-	"github.com/kbind/kbind/pkg/kubeapply"
-	"github.com/kbind/kbind/pkg/servicecrds"
-	catalogv1alpha1 "github.com/kbind/kbind/sdk/apis/catalog/v1alpha1"
-	corev1alpha1 "github.com/kbind/kbind/sdk/apis/core/v1alpha1"
-	iamv1alpha1 "github.com/kbind/kbind/sdk/apis/iam/v1alpha1"
-	"github.com/kbind/kbind/test/e2e/framework"
+	catalogv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/catalog/v1alpha1"
+	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
+	iamv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/iam/v1alpha1"
+	"github.com/kbind-dev/kbind/v2/backend/auth"
+	"github.com/kbind-dev/kbind/v2/backend/gateway"
+	"github.com/kbind-dev/kbind/v2/backend/issuer"
+	"github.com/kbind-dev/kbind/v2/backend/reaper"
+	"github.com/kbind-dev/kbind/v2/cli"
+	"github.com/kbind-dev/kbind/v2/pkg/kubeapply"
+	"github.com/kbind-dev/kbind/v2/pkg/servicecrds"
+	"github.com/kbind-dev/kbind/v2/test/e2e/framework"
 )
 
 // staticAuth is a test Authenticator: fixed bearer tokens map to identities.

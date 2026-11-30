@@ -26,7 +26,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 
-	iamv1alpha1 "github.com/kbind/kbind/sdk/apis/iam/v1alpha1"
+	iamv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/iam/v1alpha1"
 )
 
 // GrantReconciler drives Grants through the Issuer: provision on existence,

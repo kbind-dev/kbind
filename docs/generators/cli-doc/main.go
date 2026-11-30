@@ -23,7 +23,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	bindcmd "github.com/kbind/kbind/cli/cmd"
+	bindcmd "github.com/kbind-dev/kbind/v2/cli/cmd"
 )
 
 func main() {

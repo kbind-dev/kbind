@@ -24,7 +24,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/kbind/kbind/backend/gateway/api"
+	"github.com/kbind-dev/kbind/v2/backend/gateway/api"
 )
 
 func newClustersCmd() *cobra.Command {

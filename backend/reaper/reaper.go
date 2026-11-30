@@ -30,9 +30,9 @@ import (
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/kbind/kbind/backend/issuer"
-	corev1alpha1 "github.com/kbind/kbind/sdk/apis/core/v1alpha1"
-	iamv1alpha1 "github.com/kbind/kbind/sdk/apis/iam/v1alpha1"
+	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
+	iamv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/iam/v1alpha1"
+	"github.com/kbind-dev/kbind/v2/backend/issuer"
 )
 
 // Reaper periodically sweeps Grants against their boundary namespaces'

@@ -21,7 +21,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/kbind/kbind/pkg/konnectorinstall"
+	"github.com/kbind-dev/kbind/v2/pkg/konnectorinstall"
 )
 
 func newConnectCmd() *cobra.Command {

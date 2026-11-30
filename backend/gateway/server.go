@@ -30,10 +30,10 @@ import (
 
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/kbind/kbind/backend/auth"
-	"github.com/kbind/kbind/backend/gateway/api"
-	"github.com/kbind/kbind/backend/issuer"
-	"github.com/kbind/kbind/pkg/konnectorinstall"
+	"github.com/kbind-dev/kbind/v2/backend/auth"
+	"github.com/kbind-dev/kbind/v2/backend/gateway/api"
+	"github.com/kbind-dev/kbind/v2/backend/issuer"
+	"github.com/kbind-dev/kbind/v2/pkg/konnectorinstall"
 )
 
 // Config is the gateway's static configuration.

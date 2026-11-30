@@ -1,4 +1,4 @@
-module github.com/kbind/kbind/sdk
+module github.com/kbind-dev/kbind/sdk/v2
 
 go 1.26.11
 
