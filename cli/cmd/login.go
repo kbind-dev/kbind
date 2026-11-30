@@ -21,7 +21,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/kbind/kbind/cli"
+	"github.com/kbind-dev/kbind/v2/cli"
 )
 
 func newLoginCmd() *cobra.Command {

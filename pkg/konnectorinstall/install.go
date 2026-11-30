@@ -32,7 +32,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/client-go/rest"
 
-	"github.com/kbind/kbind/pkg/kubeapply"
+	"github.com/kbind-dev/kbind/v2/pkg/kubeapply"
 )
 
 //go:embed manifests

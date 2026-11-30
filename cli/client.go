@@ -27,7 +27,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/kbind/kbind/backend/gateway/api"
+	"github.com/kbind-dev/kbind/v2/backend/gateway/api"
 )
 
 // ErrLoginRequired asks the user to run bind login.

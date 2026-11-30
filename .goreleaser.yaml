@@ -23,7 +23,7 @@ builds:
       - goos: windows
         goarch: arm64
     ldflags:
-      - -s -w -X github.com/kbind/kbind/cli/cmd.Version={{ .Tag }}
+      - -s -w -X github.com/kbind-dev/kbind/v2/cli/cmd.Version={{ .Tag }}
 
 archives:
   - id: bind

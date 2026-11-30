@@ -13,7 +13,7 @@
 # limitations under the License.
 
 # kbind images. Build context is the repo root; the root module pulls in the
-# sibling sdk module via `replace github.com/kbind/kbind/sdk => ./sdk`:
+# sibling sdk module via `replace github.com/kbind-dev/kbind/sdk/v2 => ./sdk`:
 #
 #   docker build -t kbind/konnector:dev .                    # default target
 #   docker build --target backend -t kbind/backend:dev .

@@ -13,7 +13,7 @@
 # limitations under the License.
 
 # kbind slim-core. The repo root is the konnector module; sdk/ is the
-# standalone API module (github.com/kbind/kbind/sdk), joined via go.work.
+# standalone API module (github.com/kbind-dev/kbind/sdk/v2), joined via go.work.
 
 CONTROLLER_GEN ?= go run sigs.k8s.io/controller-tools/cmd/controller-gen@v0.17.2
 GOLANGCI_LINT  ?= golangci-lint

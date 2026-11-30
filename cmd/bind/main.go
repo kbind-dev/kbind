@@ -26,7 +26,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/kbind/kbind/cli/cmd"
+	"github.com/kbind-dev/kbind/v2/cli/cmd"
 )
 
 func main() {

@@ -39,10 +39,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/handler"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
-	"github.com/kbind/kbind/engine/crdpull"
-	"github.com/kbind/kbind/engine/openapi"
-	"github.com/kbind/kbind/engine/remote"
-	corev1alpha1 "github.com/kbind/kbind/sdk/apis/core/v1alpha1"
+	"github.com/kbind-dev/kbind/v2/engine/crdpull"
+	"github.com/kbind-dev/kbind/v2/engine/openapi"
+	"github.com/kbind-dev/kbind/v2/engine/remote"
+	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
 )
 
 // base holds the shared dependencies and logic for both binding kinds.

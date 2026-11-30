@@ -25,10 +25,10 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/client-go/tools/clientcmd"
 
-	"github.com/kbind/kbind/backend/gateway/api"
-	"github.com/kbind/kbind/backend/issuer"
-	"github.com/kbind/kbind/pkg/konnectorinstall"
-	"github.com/kbind/kbind/pkg/kubeapply"
+	"github.com/kbind-dev/kbind/v2/backend/gateway/api"
+	"github.com/kbind-dev/kbind/v2/backend/issuer"
+	"github.com/kbind-dev/kbind/v2/pkg/konnectorinstall"
+	"github.com/kbind-dev/kbind/v2/pkg/kubeapply"
 )
 
 // handleApply is the flag-gated browser-apply path: bind + apply the bundle

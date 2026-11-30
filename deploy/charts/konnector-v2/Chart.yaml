@@ -9,7 +9,7 @@ appVersion: "0.0.0"
 
 home: https://kbind.io
 sources:
-  - https://github.com/kbind/kbind
+  - https://github.com/kbind-dev/kbind
 keywords:
   - kbind
   - multicluster

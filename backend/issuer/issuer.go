@@ -27,7 +27,7 @@ import (
 	"encoding/hex"
 	"strings"
 
-	iamv1alpha1 "github.com/kbind/kbind/sdk/apis/iam/v1alpha1"
+	iamv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/iam/v1alpha1"
 )
 
 // Issuer is the provisioning boundary of the service layer: make a Grant's

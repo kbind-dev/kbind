@@ -6,7 +6,7 @@
 * Builds on: [v2-slim-core.md](v2-slim-core.md) (implemented on the `v2-next` branch)
 
 > **2026-07-29 update.** The slim core shipped under a new identity: the project is
-> **kbind** (`github.com/kbind/kbind`, API group `core.kbind.io`), the `v2/` prefix is
+> **kbind** (`github.com/kbind-dev/kbind/v2`, API group `core.kbind.io`), the `v2/` prefix is
 > gone (the konnector module IS the repo root, v1 was deleted). Everything below is
 > normalized to that reality: groups are `catalog.kbind.io` / `iam.kbind.io`, the CLI is
 > `kbind`, the backend binary is `kbind-backend`, and the Packaging section describes the

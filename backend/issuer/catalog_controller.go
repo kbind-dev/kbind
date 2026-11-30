@@ -30,8 +30,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/handler"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
-	catalogv1alpha1 "github.com/kbind/kbind/sdk/apis/catalog/v1alpha1"
-	corev1alpha1 "github.com/kbind/kbind/sdk/apis/core/v1alpha1"
+	catalogv1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/catalog/v1alpha1"
+	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
 )
 
 // ExportReconciler keeps the catalog derived-from-core-truth: an Export

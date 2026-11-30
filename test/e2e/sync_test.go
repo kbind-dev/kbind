@@ -33,8 +33,8 @@ import (
 	"k8s.io/client-go/util/retry"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	corev1alpha1 "github.com/kbind/kbind/sdk/apis/core/v1alpha1"
-	"github.com/kbind/kbind/test/e2e/framework"
+	corev1alpha1 "github.com/kbind-dev/kbind/sdk/v2/apis/core/v1alpha1"
+	"github.com/kbind-dev/kbind/v2/test/e2e/framework"
 )
 
 const (

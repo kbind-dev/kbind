@@ -1,4 +1,4 @@
-module github.com/kbind/kbind
+module github.com/kbind-dev/kbind/v2
 
 go 1.26.11
 
@@ -6,7 +6,7 @@ require (
 	github.com/coreos/go-oidc/v3 v3.20.0
 	github.com/go-logr/logr v1.4.2
 	github.com/gorilla/securecookie v1.1.2
-	github.com/kbind/kbind/sdk v0.0.0-00010101000000-000000000000
+	github.com/kbind-dev/kbind/sdk/v2 v2.0.0-00010101000000-000000000000
 	github.com/oauth2-proxy/mockoidc v0.0.0-20240214162133-caebfff84d25
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.10.0
@@ -78,4 +78,4 @@ require (
 	sigs.k8s.io/structured-merge-diff/v4 v4.6.0 // indirect
 )
 
-replace github.com/kbind/kbind/sdk => ./sdk
+replace github.com/kbind-dev/kbind/sdk/v2 => ./sdk
