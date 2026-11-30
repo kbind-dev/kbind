@@ -20,7 +20,7 @@
 #
 # Pin the builder to the build host's native platform and cross-compile via
 # GOARCH/GOOS (CGO disabled), so multi-arch builds need no QEMU emulation.
-FROM --platform=$BUILDPLATFORM golang:1.26.2 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.26.11 AS builder
 WORKDIR /workspace
 
 ARG TARGETARCH
