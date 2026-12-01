@@ -28,23 +28,23 @@ command tree. Generated references and the built site are ignored by git.
 After changing API types or CLI definitions, restart the preview or run
 `make generate-docs` again.
 
-## Non-default v2 publication
+## Publication
 
-The preview is always published as **`v2`**, displayed in the
-version selector as **v2 (preview)**:
+Pushes to `main` publish the development docs as the **`main`** version:
 
-<https://docs.kbind.dev/v2/>
+<https://docs.kbind.dev/main/>
 
-Publication deliberately does **not** derive the version from the newest
-tag, assign the `latest` alias, call `mike set-default`, or replace the
-root redirect. The existing 0.x versions, `latest`, and custom domain
-stay in the `gh-pages` branch.
+Final release tags (`v2.0.0`, not prereleases) publish under the minor
+version (`v2.0`) and move the **`latest`** alias to it, so the site's
+default follows the newest release. The older 0.x versions stay in the
+`gh-pages` branch.
 
 The **Docs** workflow (`.github/workflows/docs-gen-and-push.yaml`)
-builds relevant pull requests without deployment. Pushes to `main`
-and manual dispatches publish only in `kbind-dev/kbind`. Forks build but
+builds relevant pull requests without deployment. Pushes to `main`,
+final release tags, and manual dispatches publish only in
+`kbind-dev/kbind`. Forks build but
 cannot publish to the canonical site. Publication shares the `Docs`
-concurrency group with the stable docs workflow and never force-pushes.
+concurrency group and never force-pushes.
 
 ## Publish a checkout manually
 
@@ -62,13 +62,12 @@ git push upstream gh-pages:gh-pages
 ```
 
 `deploy-docs` fetches the existing publishing branch and makes a local mike
-commit. **It does not push by default.** Review that only `v2/` and the
-new `versions.json` entry changed before pushing. If someone publishes in
-the meantime, fetch and rebuild on the updated branch rather than
-force-pushing.
+commit. **It does not push by default.** By default it publishes the `main`
+version; set `GITHUB_REF=refs/tags/vX.Y.Z` to publish a release version
+with the `latest` alias instead. Review the diff before pushing. If someone
+publishes in the meantime, fetch and rebuild on the updated branch rather
+than force-pushing.
 
 CI passes `PUSH=1` to publish immediately after the strict build.
 `REMOTE` defaults to `origin` and `BRANCH` to `gh-pages`, override them
-only deliberately. There is intentionally no `VERSION` or default-version
-switch in the preview publisher. Making v2 the stable default is a
-separate release decision.
+only deliberately.

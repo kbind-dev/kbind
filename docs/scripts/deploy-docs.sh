@@ -19,5 +19,22 @@ if [[ "${PUSH:-0}" == "1" ]]; then
 fi
 
 git fetch "$remote" "$branch"
-message=${DOCS_COMMIT_MESSAGE:-Publish v2 documentation preview}
-mike deploy "${options[@]}" --message "$message" --title "v2 (preview)" v2
+
+ref=${GITHUB_REF:-refs/heads/main}
+case "$ref" in
+  refs/tags/v*)
+    tag=${ref#refs/tags/}
+    if [[ "$tag" == *-* ]]; then
+      echo "Prerelease tag $tag does not publish docs." >&2
+      exit 0
+    fi
+    # Releases publish under the minor version and move the latest alias.
+    version=$(sed -E 's/^(v[0-9]+\.[0-9]+)\..*$/\1/' <<<"$tag")
+    message=${DOCS_COMMIT_MESSAGE:-"Publish documentation for $tag"}
+    mike deploy "${options[@]}" --update-aliases --message "$message" "$version" latest
+    ;;
+  *)
+    message=${DOCS_COMMIT_MESSAGE:-"Publish main documentation"}
+    mike deploy "${options[@]}" --message "$message" main
+    ;;
+esac
