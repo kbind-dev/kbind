@@ -1,6 +1,7 @@
-# krew-release-bot template for the "bind" plugin (name kept from v1 — the
-# CLI binary is kbind, installed via krew as `kubectl bind`). The bot renders
-# this on every GitHub release and opens the krew-index PR.
+# krew-release-bot template for the central kubernetes-sigs/krew-index
+# ("bind" plugin, binary kubectl-bind, installed as `kubectl bind`). The bot
+# renders this on every GitHub release and PRs krew-index. The custom index
+# kbind-dev/krew-index is updated by goreleaser's krews instead.
 apiVersion: krew.googlecontainertools.github.com/v1alpha2
 kind: Plugin
 metadata:

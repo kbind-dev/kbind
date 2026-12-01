@@ -1,9 +1,12 @@
 name: CLI
 
 # Release the bind CLI on FINAL tags via goreleaser (archives, checksums,
-# GitHub release), then let krew-release-bot render .krew.yaml and PR
-# krew-index for the "bind" plugin (name kept from v1; archive binary is
-# kubectl-bind).
+# GitHub release). The "bind" krew plugin is published to two indexes:
+# goreleaser's krews pushes the manifest to the custom index
+# kbind-dev/krew-index (KREW_GITHUB_TOKEN), and krew-release-bot renders
+# .krew.yaml and PRs the central kubernetes-sigs/krew-index (the first
+# central submission must be a manual PR, the bot only updates existing
+# plugins).
 #
 # Release candidates (v*-rc*, any v*-* prerelease) do NOT release the CLI:
 # users' binaries and the krew plugin only move forward on final versions.
@@ -33,6 +36,7 @@ jobs:
     - name: Run goreleaser
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        KREW_GITHUB_TOKEN: ${{ secrets.KREW_GITHUB_TOKEN }}
       run: go run github.com/goreleaser/goreleaser/v2@v2.5.0 release --clean
 
     # Renders .krew.yaml against this release and PRs krew-index. Pinned by

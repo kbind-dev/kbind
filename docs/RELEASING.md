@@ -160,6 +160,23 @@ git push origin v2.0.1 sdk/v2.0.1
 gh release create v2.0.1 --generate-notes
 ```
 
+## krew indexes
+
+The `bind` plugin is published to two krew indexes on final releases:
+
+- **Custom index** [kbind-dev/krew-index](https://github.com/kbind-dev/krew-index):
+  goreleaser's `krews` pushes the manifest directly (needs the
+  `KREW_GITHUB_TOKEN` secret). Users: `kubectl krew index add kube-bind
+  https://github.com/kbind-dev/krew-index.git && kubectl krew install
+  kube-bind/bind`.
+- **Central index** kubernetes-sigs/krew-index: krew-release-bot renders
+  `.krew.yaml` and opens the version-bump PR. The first submission must be
+  a manual PR adding `plugins/bind.yaml`, the bot only updates existing
+  plugins.
+
+A krew index serves one version per plugin, so publishing v2.0.0 moves
+`kube-bind/bind` users forward from v1 on their next `krew upgrade`.
+
 ## Naming conventions
 
 Documentation follows the release: pushes to `main` publish the `main`
