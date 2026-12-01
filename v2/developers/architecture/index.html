@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -1104,7 +1104,7 @@
   <span class="md-ellipsis">
     
   
-    CloudNativePG
+    Provisioning PostgreSQL Across Kubernetes Clusters with kbind
   
 
     
@@ -2698,7 +2698,7 @@
 <p><code>backend/auth.Authenticator</code> provides a gateway identity and optional login routes. <code>backend/issuer.Issuer</code> provisions and revokes credentials. The in-tree issuer is Kubernetes-specific, kcp workspace issuance requires a separate implementation.</p>
 <p><code>engine/mapper.Mapper</code> translates namespace/name keys for synced API instances. Its two methods must round-trip. Install a custom implementation through <code>sync.WithMapper(...)</code> in an out-of-tree build, there is no <code>mapper</code> CRD field or flag. The shipped mapper is <code>Identity</code>. Mapping does not change resource scope, and related-resource synchronization does not yet use this interface.</p>
 <p>The provider's RBAC is the authorization boundary. Conflict markers protect against accidental ownership collisions, they do not prevent a holder of overprivileged credentials from bypassing the konnector.</p>
-<p>The historical <a href="https://github.com/kbind-dev/kbind/blob/v2-next/docs/proposals/v2-slim-core.md">slim-core proposal</a> and <a href="https://github.com/kbind-dev/kbind/blob/v2-next/docs/proposals/v2-extended.md">extended-layer proposal</a> explain design decisions. They include earlier names and planned behavior, the <a href="../../usage/api-concepts/">user guides</a> and implementation describe the current contract.</p>
+<p>The historical <a href="https://github.com/kbind-dev/kbind/blob/main/docs/proposals/v2-slim-core.md">slim-core proposal</a> and <a href="https://github.com/kbind-dev/kbind/blob/main/docs/proposals/v2-extended.md">extended-layer proposal</a> explain design decisions. They include earlier names and planned behavior, the <a href="../../usage/api-concepts/">user guides</a> and implementation describe the current contract.</p>
 
 
 
@@ -2784,7 +2784,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs", "navigation.expand", "navigation.top", "content.code.copy", "content.code.annotate", "toc.integrate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>
