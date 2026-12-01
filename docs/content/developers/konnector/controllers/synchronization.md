@@ -133,4 +133,4 @@ The stock `Mapper` preserves scope, namespace, and name. It is a compile-time ex
 
 See [Resource Synchronization](../../../usage/synchronization.md) for conflict policy, finalizers, related-resource selection, and supported behavior.
 
-Implementation: [managed-CRD controller](https://github.com/kbind-dev/kbind/blob/v2-next/engine/sync/crd_controller.go), [binding resolution](https://github.com/kbind-dev/kbind/blob/v2-next/engine/sync/resolve.go), and [instance syncer](https://github.com/kbind-dev/kbind/blob/v2-next/engine/sync/syncer.go).
+Implementation: [managed-CRD controller](https://github.com/kbind-dev/kbind/blob/main/engine/sync/crd_controller.go), [binding resolution](https://github.com/kbind-dev/kbind/blob/main/engine/sync/resolve.go), and [instance syncer](https://github.com/kbind-dev/kbind/blob/main/engine/sync/syncer.go).

@@ -35,7 +35,7 @@ The backend combines a gateway for authentication and HTTP requests with an issu
 Use fresh clusters for this article. Reusing Part 1’s consumer would leave a manual binding managing the same API. You need Docker, kind, kubectl, Git, make, and Go matching `go.mod`.
 
 ```bash
-git clone --branch v2-next https://github.com/kbind-dev/kbind.git kbind-onboarding
+git clone https://github.com/kbind-dev/kbind.git kbind-onboarding
 cd kbind-onboarding
 git checkout 85d25389c44c57cee5b324eb1559533535f172cc
 

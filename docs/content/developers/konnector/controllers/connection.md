@@ -102,4 +102,4 @@ Explicit bindings are not deleted by this controller. They must be removed separ
 
 See [API concepts](../../../usage/api-concepts.md) for schema policies and credential-rotation limits, and [lifecycle](../../../usage/synchronization.md) for heartbeat and deletion behavior.
 
-Implementation: [Connection reconciler](https://github.com/kbind-dev/kbind/blob/v2-next/engine/connection/reconciler.go).
+Implementation: [Connection reconciler](https://github.com/kbind-dev/kbind/blob/main/engine/connection/reconciler.go).

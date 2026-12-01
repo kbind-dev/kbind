@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   pull_request:
     branches:
-      - v2-next
+      - main
     paths:
       - "docs/**"
       - "cli/**"
@@ -22,8 +22,7 @@ on:
       - ".github/workflows/docs-gen-and-push.yaml"
   push:
     branches:
-      - v2-next
-      - docs-v2
+      - main
     paths:
       - "docs/**"
       - "cli/**"
@@ -62,7 +61,7 @@ jobs:
     if: >-
       github.repository == 'kbind-dev/kbind' &&
       github.event_name != 'pull_request' &&
-      (github.ref == 'refs/heads/v2-next' || github.ref == 'refs/heads/docs-v2')
+      github.ref == 'refs/heads/main'
     needs: build
     permissions:
       contents: write

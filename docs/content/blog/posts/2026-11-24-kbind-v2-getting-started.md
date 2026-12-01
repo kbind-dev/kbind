@@ -69,7 +69,7 @@ You need Docker running, kind, kubectl, Git, make, and Go matching the repositor
 Clone the repository and select the revision used for this example:
 
 ```bash
-git clone --branch v2-next https://github.com/kbind-dev/kbind.git
+git clone https://github.com/kbind-dev/kbind.git
 cd kbind
 git checkout 85d25389c44c57cee5b324eb1559533535f172cc
 
