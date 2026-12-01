@@ -6,6 +6,8 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="kbind v2: bind provider APIs into consumer Kubernetes clusters.">
+      
       
       
         <link rel="canonical" href="https://docs.kbind.dev/main/developers/backend/http/api-binding/">
@@ -14,7 +16,7 @@
         <link rel="prev" href="../cluster-binding/">
       
       
-        <link rel="next" href="../../../konnector/">
+        <link rel="next" href="../../oidc/">
       
       
         
@@ -57,7 +59,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="API Binding - kbind" />
+<meta property="og:description" content="kbind v2: bind provider APIs into consumer Kubernetes clusters." />
+<meta property="og:image" content="https://docs.kbind.dev/main/assets/images/social/developers/backend/http/api-binding.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://docs.kbind.dev/main/developers/backend/http/api-binding/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="API Binding - kbind" />
+<meta property="twitter:description" content="kbind v2: bind provider APIs into consumer Kubernetes clusters." />
+<meta property="twitter:image" content="https://docs.kbind.dev/main/assets/images/social/developers/backend/http/api-binding.png" />
+</head>
   
   
     
@@ -82,6 +97,17 @@
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  This is the <strong>v2 development preview</strong>, not the default release.
+  <a href="https://docs.kbind.dev/latest/">Read the stable 0.x documentation.</a>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -443,6 +469,8 @@
           
         
       
+        
+      
     
     
     
@@ -477,6 +505,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
@@ -490,6 +523,76 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../community/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
               
             
           </ul>
@@ -682,6 +785,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -798,6 +909,62 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../../usage/catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalog, issuance, and inventories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../usage/gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -826,7 +993,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -848,14 +1015,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -937,7 +1104,7 @@
   <span class="md-ellipsis">
     
   
-    CloudNativePG
+    Provisioning PostgreSQL Across Kubernetes Clusters with kbind
   
 
     
@@ -982,6 +1149,62 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../usage/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moving from 0.x
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../usage/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1325,6 +1548,8 @@
       
         
       
+        
+      
     
     
     
@@ -1389,6 +1614,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1406,8 +1635,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -1421,8 +1651,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5_4_2">
@@ -1434,6 +1670,8 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -1530,10 +1768,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#overview" class="md-nav__link">
+  <a href="#request" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Overview
+        Request
       
     </span>
   </a>
@@ -1541,10 +1779,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#contracts" class="md-nav__link">
+  <a href="#pickup-and-apply" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Contracts
+        Pickup and apply
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#revocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revocation
       
     </span>
   </a>
@@ -1558,6 +1807,76 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../oidc/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OIDC
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OIDC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
             
           </ul>
@@ -1660,6 +1979,8 @@
       
         
       
+        
+      
     
     
     
@@ -1719,7 +2040,7 @@
   <span class="md-ellipsis">
     
   
-    konnector
+    Konnector
   
 
     
@@ -1740,104 +2061,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../konnector/controllers/apiservicebinding/" class="md-nav__link">
+      <a href="../../../konnector/controllers/connection/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceBindings
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_5_2_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_5_2_3" id="__nav_5_5_2_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cluster
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_5_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5_2_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Cluster
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../konnector/controllers/cluster/clusterbinding/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ClusterBindings
+    Connection Controller
   
 
     
@@ -1858,14 +2089,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../konnector/controllers/cluster/apiservicenamespace/" class="md-nav__link">
+      <a href="../../../konnector/controllers/binding/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceNamespaces
+    Binding Controllers
   
 
     
@@ -1886,14 +2117,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../konnector/controllers/cluster/apiservicebinding/" class="md-nav__link">
+      <a href="../../../konnector/controllers/synchronization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceBindings
+    Synchronization Controllers
   
 
     
@@ -1902,42 +2133,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../konnector/controllers/cluster/apiserviceexport/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExports
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -2103,25 +2298,7 @@
     
       
         
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
+          
         
       
     
@@ -2140,8 +2317,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../reference/cli/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2155,8 +2333,9 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6_2">
@@ -2169,312 +2348,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/cli/bind/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/cli/bind_apiservice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind apiservice
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/cli/bind_cluster-identity/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind cluster-identity
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/cli/bind_collections/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind collections
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/cli/bind_deploy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind deploy
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/cli/bind_dev/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/cli/bind_dev_create/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev create
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/cli/bind_dev_delete/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev delete
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/cli/bind_dev_example/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/cli/bind_login/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind login
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/cli/bind_templates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind templates
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
           </ul>
@@ -2494,6 +2367,8 @@
     
     
       
+        
+          
         
       
     
@@ -2512,8 +2387,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../reference/crd/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2527,8 +2403,9 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6_3">
@@ -2541,366 +2418,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3_1" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_3_1" id="__nav_6_3_1_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    kube-bind.io
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_3_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    kube-bind.io
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/crd/kube-bind.io/apiconversions/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIConversion
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/crd/kube-bind.io/apiservicebindings/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceBinding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/crd/kube-bind.io/apiserviceexportrequests/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExportRequest
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/crd/kube-bind.io/apiserviceexports/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExport
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/crd/kube-bind.io/apiserviceexporttemplates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExportTemplate
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/crd/kube-bind.io/apiservicenamespaces/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceNamespace
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/crd/kube-bind.io/bindableresourcesrequests/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    BindableResourcesRequest
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/crd/kube-bind.io/boundschemas/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    BoundSchema
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/crd/kube-bind.io/clusterbindings/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ClusterBinding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../reference/crd/kube-bind.io/collections/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Collection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
               
             
           </ul>
@@ -3109,49 +2626,18 @@
 
 
 <h1 id="api-binding">API Binding</h1>
-<h2 id="overview">Overview</h2>
-<pre class="mermaid"><code>sequenceDiagram
-    autonumber
-    participant consumer-cluster as Consumer cluster
-    participant client as Client
-    participant provider-cluster as Provider cluster
-    participant provider-backend as Provider backend
-
-
-    %% Create APIServiceExportRequest
-    client-&gt;&gt;provider-cluster: Create "APIServiceExportRequest"
-
-    par Provider
-      provider-backend-&gt;&gt;provider-cluster: Get "APIServiceExportRequest"
-      loop For each "APIServiceExportRequest.spec.resources"
-        provider-backend-&gt;&gt;provider-cluster: Create "APIServiceExport"
-      end
-      provider-backend-&gt;&gt;provider-cluster: Set "APIServiceExportRequest.status.phase"
-    and Client
-      loop Every 1 second for 10 minutes
-      client-&gt;&gt;provider-cluster: Get "APIServiceExportRequest"
-      client-&gt;&gt;client: Verify "APIServiceExportRequest"&lt;br/&gt;(.status.phase == Succeeded)"
-      end
-    end
-
-    %% Create APIServiceBindings
-    loop For each "APIServiceExportRequest.spec.resources"
-    client-&gt;&gt;consumer-cluster: Create "APIServiceBinding"
-    end</code></pre>
-<h2 id="contracts">Contracts</h2>
-<p><strong>APIServiceExportRequest</strong></p>
-<p>In case the <em>APIServiceExportRequest</em> is accepted, the provider backend <strong>must</strong> ensure that</p>
-<ul>
-<li>for each <code>APIServiceExportRequest.spec.resources</code> an <code>APIServiceExport</code> is created</li>
-<li>each <code>APIServiceExport</code> is created in the namespace of the <code>APIServiceExportRequest</code></li>
-<li>each <code>APIServiceExport</code> is created with a name following the pattern <code>resource.resource + "." + resource.group</code></li>
-<li>the <code>APIServiceExportRequest.status.phase</code> is set to <code>Succeeded</code></li>
-</ul>
-<p>In case the <em>APIServiceExportRequest</em> is declined, the provider backend <strong>must</strong> ensure that</p>
-<ul>
-<li>the <code>APIServiceExportRequest.status.terminalMessage</code> is set to a human readable message describing the reason</li>
-<li>the <code>APIServiceExportRequest.status.phase</code> is set to <code>Failed</code></li>
-</ul>
+<p>v2 binding terminates in ordinary consumer-side Kubernetes objects rather than request/response CRDs.</p>
+<h2 id="request">Request</h2>
+<p>An authenticated caller posts an Export name to <code>POST /api/bind</code>:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="True-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span><span class="nt">"export"</span><span class="p">:</span><span class="s2">"widgets"</span><span class="p">}</span>
+</span></code></pre></div>
+<p>The gateway requires a ready Export, creates or updates the caller's Grant, and waits for the issuer to provision credentials. The response contains <code>grant</code>, <code>pickupURL</code>, and <code>expiresAt</code>.</p>
+<h2 id="pickup-and-apply">Pickup and apply</h2>
+<p><code>GET /api/bundle/{token}</code> consumes the pickup ticket once and returns a kubeconfig Secret, Connection, and ClusterBinding. The ticket defaults to a five-minute lifetime, the issued credentials remain usable until revoked.</p>
+<p>The bundle does not include the konnector or core CRDs. Install those first, then apply the bundle using the CLI, kubectl, or an existing GitOps workflow.</p>
+<h2 id="revocation">Revocation</h2>
+<p>Deleting the provider Grant asks the issuer to remove its credentials. This does not remove the consumer's core objects or automatically delete synced provider instances. For normal teardown, unbind while credentials still work.</p>
+<p>See <a href="../../../../usage/catalog/">catalog and issuance</a> for the lifecycle and the <a href="../">HTTP reference</a> for status codes, authentication, and pickup semantics.</p>
 
 
 

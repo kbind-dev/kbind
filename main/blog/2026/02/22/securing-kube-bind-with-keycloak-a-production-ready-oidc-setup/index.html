@@ -16,6 +16,8 @@
         <link rel="prev" href="../../14/deep-dive-understanding-kube-bind-internals/">
       
       
+        <link rel="next" href="../../../11/24/kbind-v2-getting-started/">
+      
       
         
       
@@ -57,7 +59,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Securing kube-bind with Keycloak: A Production-Ready OIDC Setup - kbind" />
+<meta property="og:description" content="Learn how to integrate Keycloak as an OIDC provider with kube-bind to secure your cross-cluster API bindings with enterprise-grade authentication." />
+<meta property="og:image" content="https://docs.kbind.dev/main/assets/images/social/blog/2026/02/22/securing-kube-bind-with-keycloak-a-production-ready-oidc-setup.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://docs.kbind.dev/main/blog/2026/02/22/securing-kube-bind-with-keycloak-a-production-ready-oidc-setup/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Securing kube-bind with Keycloak: A Production-Ready OIDC Setup - kbind" />
+<meta property="twitter:description" content="Learn how to integrate Keycloak as an OIDC provider with kube-bind to secure your cross-cluster API bindings with enterprise-grade authentication." />
+<meta property="twitter:image" content="https://docs.kbind.dev/main/assets/images/social/blog/2026/02/22/securing-kube-bind-with-keycloak-a-production-ready-oidc-setup.png" />
+</head>
   
   
     
@@ -82,6 +97,17 @@
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  This is the <strong>v2 development preview</strong>, not the default release.
+  <a href="https://docs.kbind.dev/latest/">Read the stable 0.x documentation.</a>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -445,6 +471,8 @@
           
         
       
+        
+      
     
     
     
@@ -479,6 +507,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
@@ -492,6 +525,76 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../community/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
               
             
           </ul>
@@ -684,6 +787,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -800,6 +911,62 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../../../usage/catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalog, issuance, and inventories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../usage/gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -828,7 +995,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -850,14 +1017,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -939,7 +1106,7 @@
   <span class="md-ellipsis">
     
   
-    CloudNativePG
+    Provisioning PostgreSQL Across Kubernetes Clusters with kbind
   
 
     
@@ -984,6 +1151,62 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../usage/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moving from 0.x
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../usage/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1322,6 +1545,8 @@
       
         
       
+        
+      
     
     
     
@@ -1386,6 +1611,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1405,8 +1634,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../developers/backend/http/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -1420,8 +1650,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_4_2">
@@ -1433,6 +1669,8 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -1488,6 +1726,76 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../developers/backend/oidc/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OIDC
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OIDC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
             
           </ul>
@@ -1590,6 +1898,8 @@
       
         
       
+        
+      
     
     
     
@@ -1649,7 +1959,7 @@
   <span class="md-ellipsis">
     
   
-    konnector
+    Konnector
   
 
     
@@ -1670,104 +1980,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../developers/konnector/controllers/apiservicebinding/" class="md-nav__link">
+      <a href="../../../../../developers/konnector/controllers/connection/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceBindings
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_5_2_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_5_2_3" id="__nav_5_5_2_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cluster
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_5_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5_2_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Cluster
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../developers/konnector/controllers/cluster/clusterbinding/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ClusterBindings
+    Connection Controller
   
 
     
@@ -1788,14 +2008,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../developers/konnector/controllers/cluster/apiservicenamespace/" class="md-nav__link">
+      <a href="../../../../../developers/konnector/controllers/binding/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceNamespaces
+    Binding Controllers
   
 
     
@@ -1816,14 +2036,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../developers/konnector/controllers/cluster/apiservicebinding/" class="md-nav__link">
+      <a href="../../../../../developers/konnector/controllers/synchronization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceBindings
+    Synchronization Controllers
   
 
     
@@ -1832,42 +2052,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../developers/konnector/controllers/cluster/apiserviceexport/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExports
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -2033,25 +2217,7 @@
     
       
         
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
+          
         
       
     
@@ -2070,8 +2236,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../reference/cli/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2085,8 +2252,9 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6_2">
@@ -2099,312 +2267,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/cli/bind/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/cli/bind_apiservice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind apiservice
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/cli/bind_cluster-identity/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind cluster-identity
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/cli/bind_collections/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind collections
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/cli/bind_deploy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind deploy
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/cli/bind_dev/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/cli/bind_dev_create/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev create
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/cli/bind_dev_delete/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev delete
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/cli/bind_dev_example/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/cli/bind_login/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind login
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/cli/bind_templates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind templates
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
           </ul>
@@ -2424,6 +2286,8 @@
     
     
       
+        
+          
         
       
     
@@ -2442,8 +2306,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../reference/crd/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2457,8 +2322,9 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6_3">
@@ -2471,366 +2337,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3_1" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_3_1" id="__nav_6_3_1_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    kube-bind.io
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_3_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    kube-bind.io
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/crd/kube-bind.io/apiconversions/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIConversion
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/crd/kube-bind.io/apiservicebindings/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceBinding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/crd/kube-bind.io/apiserviceexportrequests/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExportRequest
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/crd/kube-bind.io/apiserviceexports/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExport
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/crd/kube-bind.io/apiserviceexporttemplates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExportTemplate
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/crd/kube-bind.io/apiservicenamespaces/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceNamespace
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/crd/kube-bind.io/bindableresourcesrequests/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    BindableResourcesRequest
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/crd/kube-bind.io/boundschemas/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    BoundSchema
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/crd/kube-bind.io/clusterbindings/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ClusterBinding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../../reference/crd/kube-bind.io/collections/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Collection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
               
             
           </ul>
@@ -3352,8 +2858,12 @@
 
 
 <h1 id="securing-kube-bind-with-keycloak-a-production-ready-oidc-setup">Securing kube-bind with Keycloak: A Production-Ready OIDC Setup</h1>
+<div class="admonition note">
+<p class="admonition-title">Historical 0.x article</p>
+<p>The Keycloak walkthrough is preserved from the 0.x documentation. Backend flags and callbacks have changed, use the <a href="../../../../../developers/backend/oidc/">v2 OIDC configuration</a>.</p>
+</div>
 <p>In this tutorial, I'll be showing you how to integrate Keycloak into <code>kube-bind</code> so that authentication is handled by an external identity provider instead of the embedded mock one.</p>
-<p>If you've been following along from the <a href="../../14/deep-dive-understanding-kube-bind-internals/">previous posts</a>, you know that <code>kube-bind</code> lets you project APIs from a provider cluster into a consumer cluster. To do that securely, it uses OIDC for authentication. In the quickstart guide, we used the embedded OIDC provider — which is great for tinkering locally, but absolutely not something you'd ship to production.</p>
+<p>If you've been following along from the <a href="../../14/deep-dive-understanding-kube-bind-internals/">previous posts</a>, you know that <code>kube-bind</code> lets you project APIs from a provider cluster into a consumer cluster. To do that securely, it uses OIDC for authentication. In the quickstart guide, we used the embedded OIDC provider, which is great for tinkering locally, but absolutely not something you'd ship to production.</p>
 <p>In production, you want a proper identity provider. One that manages users, groups, tokens, and sessions correctly. For this, we'll be making use of Keycloak.</p>
 <!-- more -->
 
@@ -3382,14 +2892,14 @@
     Backend --&gt;|"6. Install Konnector"| Konnector
     Konnector &lt;--&gt;|"7. Syncs resources"| ProviderAPI
     Konnector --&gt; BoundCRD</code></pre>
-<p>The key difference from the dev setup is steps 2 and 3 — instead of clicking through a mock login screen, users are redirected to Keycloak's real login page. <code>kube-bind</code> validates the resulting tokens against Keycloak's OIDC discovery endpoint.</p>
+<p>The key difference from the dev setup is steps 2 and 3, instead of clicking through a mock login screen, users are redirected to Keycloak's real login page. <code>kube-bind</code> validates the resulting tokens against Keycloak's OIDC discovery endpoint.</p>
 <h2 id="prerequisites">Prerequisites</h2>
 <p>You'll need:</p>
 <ul>
 <li><a href="https://kind.sigs.k8s.io/">kind</a></li>
 <li><a href="https://kubernetes.io/docs/tasks/tools/">kubectl</a></li>
 <li><a href="https://helm.sh/">Helm</a> 3.x</li>
-<li>The <code>kube-bind</code> CLI — see <a href="../../14/getting-started-with-kube-bind-the-quick-way/">Quick Start</a> for installation</li>
+<li>The <code>kube-bind</code> CLI, see <a href="../../14/getting-started-with-kube-bind-the-quick-way/">Quick Start</a> for installation</li>
 </ul>
 <blockquote>
 <p><strong>Note:</strong> We'll use port-forwarding here to keep things simple. A production setup would use a proper Ingress or Gateway with TLS. See <a href="../../../../../setup/helm/">Installation with Helm</a> for that.</p>
@@ -3407,8 +2917,8 @@
 </span><span id="True-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="s">    kind: ClusterConfiguration</span>
 </span><span id="True-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="s">    apiServer:</span>
 </span><span id="True-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="s">        certSANs:</span>
-</span><span id="True-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="s">        - &quot;provider-control-plane&quot;</span>
-</span><span id="True-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="s">        - &quot;127.0.0.1&quot;</span>
+</span><span id="True-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="s">        - "provider-control-plane"</span>
+</span><span id="True-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="s">        - "127.0.0.1"</span>
 </span><span id="True-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="s">  extraPortMappings:</span>
 </span><span id="True-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="s">  - containerPort: 8080</span>
 </span><span id="True-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="s">    hostPort: 8080</span>
@@ -3422,7 +2932,7 @@
 <p><strong>Why the certSANs?</strong> Since we are exposing the API server on port <code>6443</code> and using custom hostnames like <code>provider-control-plane</code>, we need to tell Kind to include these in its TLS certificates. Without this, both <strong>kubectl</strong> and the <strong>kube-bind CLI</strong> would reject the connection with a certificate validation error.</p>
 </blockquote>
 <p>Then add some hostname aliases so we can refer to our services by name:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="True-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;echo &#39;127.0.0.1 kube-bind.local keycloak.local provider-control-plane&#39; &gt;&gt; /etc/hosts&quot;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="True-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"echo '127.0.0.1 kube-bind.local keycloak.local provider-control-plane' &gt;&gt; /etc/hosts"</span>
 </span></code></pre></div>
 <blockquote>
 <p>[!TIP]
@@ -3437,8 +2947,8 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="True-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>cat<span class="w"> </span><span class="s">&lt;&lt;EOF &gt; values-keycloak.yaml</span>
 </span><span id="True-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="s">fullnameOverride: keycloak</span>
 </span><span id="True-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="s">command:</span>
-</span><span id="True-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="s">  - &quot;/opt/keycloak/bin/kc.sh&quot;</span>
-</span><span id="True-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="s">  - &quot;start-dev&quot;</span>
+</span><span id="True-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="s">  - "/opt/keycloak/bin/kc.sh"</span>
+</span><span id="True-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="s">  - "start-dev"</span>
 </span><span id="True-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="s">extraEnv: |</span>
 </span><span id="True-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="s">  - name: KEYCLOAK_ADMIN</span>
 </span><span id="True-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="s">    value: admin</span>
@@ -3457,7 +2967,7 @@
 </span><span id="True-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">  </span>-f<span class="w"> </span>values-keycloak.yaml
 </span></code></pre></div>
 <p>You should see the following output:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="True-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Release &quot;keycloak&quot; does not exist. Installing it now.
+<div class="language-text highlight"><pre><span></span><code><span id="True-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Release "keycloak" does not exist. Installing it now.
 </span><span id="True-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>NAME: keycloak
 </span><span id="True-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>LAST DEPLOYED: Sun Feb 22 21:52:49 2026
 </span><span id="True-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>NAMESPACE: keycloak
@@ -3475,19 +2985,18 @@
 </span><span id="True-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
 </span><span id="True-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>Create a port-forwarding with the following commands:
 </span><span id="True-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
-</span><span id="True-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>export POD_NAME=$(kubectl get pods --namespace keycloak -l &quot;app.kubernetes.io/name=keycloakx,app.kubernetes.io/instance=keycloak&quot; -o name)
-</span><span id="True-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>echo &quot;Visit http://127.0.0.1:8080 to use your application&quot;
-</span><span id="True-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>kubectl --namespace keycloak port-forward &quot;$POD_NAME&quot; 8080
+</span><span id="True-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>export POD_NAME=$(kubectl get pods --namespace keycloak -l "app.kubernetes.io/name=keycloakx,app.kubernetes.io/instance=keycloak" -o name)
+</span><span id="True-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>echo "Visit http://127.0.0.1:8080 to use your application"
+</span><span id="True-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>kubectl --namespace keycloak port-forward "$POD_NAME" 8080
 </span></code></pre></div>
 <p>Wait for it to come up (Heads up: this chart deploys a <strong>StatefulSet</strong>, not a Deployment):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="True-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>kubectl<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>statefulset/keycloak<span class="w"> </span>-n<span class="w"> </span>keycloak<span class="w"> </span>--timeout<span class="o">=</span>120s
 </span></code></pre></div>
-<p>Patch the service to expose port 8443 for OIDC compatibility since we're
-technically running the cluster in our local machine.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="True-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>kubectl<span class="w"> </span>patch<span class="w"> </span>service<span class="w"> </span>keycloak-http<span class="w"> </span>-n<span class="w"> </span>keycloak<span class="w"> </span>--type<span class="o">=</span><span class="s1">&#39;json&#39;</span><span class="w"> </span>-p<span class="o">=</span><span class="s1">&#39;[</span>
-</span><span id="True-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="s1">  {&quot;op&quot;: &quot;replace&quot;, &quot;path&quot;: &quot;/spec/ports/2/port&quot;, &quot;value&quot;: 8444},</span>
-</span><span id="True-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="s1">  {&quot;op&quot;: &quot;add&quot;, &quot;path&quot;: &quot;/spec/ports/-&quot;, &quot;value&quot;: {&quot;name&quot;: &quot;oidc-compat&quot;, &quot;port&quot;: 8443, &quot;targetPort&quot;: &quot;http&quot;, &quot;protocol&quot;: &quot;TCP&quot;}}</span>
-</span><span id="True-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="s1">]&#39;</span>
+<p>Patch the service to expose port 8443 for OIDC compatibility since we're technically running the cluster in our local machine.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="True-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>kubectl<span class="w"> </span>patch<span class="w"> </span>service<span class="w"> </span>keycloak-http<span class="w"> </span>-n<span class="w"> </span>keycloak<span class="w"> </span>--type<span class="o">=</span><span class="s1">'json'</span><span class="w"> </span>-p<span class="o">=</span><span class="s1">'[</span>
+</span><span id="True-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="s1">  {"op": "replace", "path": "/spec/ports/2/port", "value": 8444},</span>
+</span><span id="True-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="s1">  {"op": "add", "path": "/spec/ports/-", "value": {"name": "oidc-compat", "port": 8443, "targetPort": "http", "protocol": "TCP"}}</span>
+</span><span id="True-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="s1">]'</span>
 </span></code></pre></div>
 <p>Port-forward so we can access the admin console:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="True-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>kubectl<span class="w"> </span>port-forward<span class="w"> </span>svc/keycloak-http<span class="w"> </span>-n<span class="w"> </span>keycloak<span class="w"> </span><span class="m">8443</span>:80<span class="w"> </span><span class="p">&amp;</span>
@@ -3499,13 +3008,13 @@ technically running the cluster in our local machine.</p>
 <h2 id="step-3-configure-keycloak">Step 3: Configure Keycloak</h2>
 <p>This is the most important step. We need to set up a few things in Keycloak:</p>
 <ol>
-<li>A <strong>Realm</strong> — a logical namespace for our identity space</li>
-<li>A <strong>Client</strong> — representing the <code>kube-bind</code> backend</li>
-<li>A <strong>Group</strong> — to control which users can bind services</li>
-<li>A <strong>User</strong> — so we have someone to log in as</li>
+<li>A <strong>Realm</strong>, a logical namespace for our identity space</li>
+<li>A <strong>Client</strong>, representing the <code>kube-bind</code> backend</li>
+<li>A <strong>Group</strong>, to control which users can bind services</li>
+<li>A <strong>User</strong>, so we have someone to log in as</li>
 </ol>
 <h3 id="create-a-realm">Create a Realm</h3>
-<p>In the top-left corner of the admin console, you'll see a <strong>Manage realms</strong> option; click it. You'll see a list of realms, one of which is named <code>master</code>. We won't be using that one. Click on the <strong>Create realm</strong> button.</p>
+<p>In the top-left corner of the admin console, you'll see a <strong>Manage realms</strong> option, click it. You'll see a list of realms, one of which is named <code>master</code>. We won't be using that one. Click on the <strong>Create realm</strong> button.</p>
 <p><img alt="Create Keycloak Realm" src="../../../../images/keycloak-create-realm.png" /></p>
 <p>Name the new realm <code>kube-bind</code> and click <strong>Create</strong>.</p>
 <h3 id="create-a-client">Create a Client</h3>
@@ -3605,14 +3114,14 @@ technically running the cluster in our local machine.</p>
 <p>Since we are running in Kind, the <code>kube-bind</code> pod doesn't know about the <code>keycloak.local</code> entry on your host's <code>/etc/hosts</code> file. Without this next step, the backend will try to reach itself on <code>127.0.0.1:8443</code> and fail.</p>
 <p>We need to tell the pod that <code>keycloak.local</code> is actually the IP of our Keycloak Service.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="True-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># 1. Get the ClusterIP of the Keycloak service</span>
-</span><span id="True-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nv">KEYCLOAK_IP</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>keycloak-http<span class="w"> </span>-n<span class="w"> </span>keycloak<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">&#39;{.spec.clusterIP}&#39;</span><span class="k">)</span>
+</span><span id="True-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nv">KEYCLOAK_IP</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>keycloak-http<span class="w"> </span>-n<span class="w"> </span>keycloak<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.clusterIP}'</span><span class="k">)</span>
 </span><span id="True-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
 </span><span id="True-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># 2. Patch the backend to add a hostAlias</span>
-</span><span id="True-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>kubectl<span class="w"> </span>patch<span class="w"> </span>deployment<span class="w"> </span>kube-bind-backend<span class="w"> </span>-n<span class="w"> </span>kube-bind<span class="w"> </span>--type<span class="o">=</span><span class="s1">&#39;json&#39;</span><span class="w"> </span>-p<span class="o">=</span><span class="s2">&quot;[</span>
-</span><span id="True-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="s2">  {\&quot;op\&quot;: \&quot;add\&quot;, \&quot;path\&quot;: \&quot;/spec/template/spec/hostAliases\&quot;, \&quot;value\&quot;: [</span>
-</span><span id="True-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="s2">    {\&quot;ip\&quot;: \&quot;</span><span class="nv">$KEYCLOAK_IP</span><span class="s2">\&quot;, \&quot;hostnames\&quot;: [\&quot;keycloak.local\&quot;]}</span>
+</span><span id="True-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>kubectl<span class="w"> </span>patch<span class="w"> </span>deployment<span class="w"> </span>kube-bind-backend<span class="w"> </span>-n<span class="w"> </span>kube-bind<span class="w"> </span>--type<span class="o">=</span><span class="s1">'json'</span><span class="w"> </span>-p<span class="o">=</span><span class="s2">"[</span>
+</span><span id="True-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="s2">  {\"op\": \"add\", \"path\": \"/spec/template/spec/hostAliases\", \"value\": [</span>
+</span><span id="True-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="s2">    {\"ip\": \"</span><span class="nv">$KEYCLOAK_IP</span><span class="s2">\", \"hostnames\": [\"keycloak.local\"]}</span>
 </span><span id="True-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="s2">  ]}</span>
-</span><span id="True-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="s2">]&quot;</span>
+</span><span id="True-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="s2">]"</span>
 </span></code></pre></div>
 <p>Verify everything is running:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="True-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </span>-n<span class="w"> </span>kube-bind
@@ -3644,7 +3153,7 @@ technically running the cluster in our local machine.</p>
 <p>Run the login command:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="True-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>kubectl<span class="w"> </span><span class="nb">bind</span><span class="w"> </span>login<span class="w"> </span>http://kube-bind.local:8080
 </span></code></pre></div>
-<p>Your browser will open — and instead of the mock login page, you'll see <strong>Keycloak's real login form</strong>. Log in with <code>platform-operator</code> and the password you set earlier.</p>
+<p>Your browser will open, and instead of the mock login page, you'll see <strong>Keycloak's real login form</strong>. Log in with <code>platform-operator</code> and the password you set earlier.</p>
 <p><img alt="Keycloak Login Form" src="../../../../images/keycloak-login-form.png" /></p>
 <blockquote>
 <p>On your first login, Keycloak might ask you to <strong>Update Account Information</strong> (First name, Last name, and Email). This is a standard "Required Action" for new users. Just fill in the details and click <strong>Submit</strong>.</p>
@@ -3694,7 +3203,7 @@ technically running the cluster in our local machine.</p>
 </span><span id="True-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="s">  name: wyatt-earp</span>
 </span><span id="True-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="s">  namespace: default</span>
 </span><span id="True-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="s">spec:</span>
-</span><span id="True-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="s">  intent: &quot;Keep the peace&quot;</span>
+</span><span id="True-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="s">  intent: "Keep the peace"</span>
 </span><span id="True-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="s">EOF</span>
 </span><span id="True-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>
 </span><span id="True-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>kubectl<span class="w"> </span>get<span class="w"> </span>cowboys
@@ -3702,7 +3211,7 @@ technically running the cluster in our local machine.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="True-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>NAME         AGE
 </span><span id="True-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>wyatt-earp   4s
 </span></code></pre></div>
-<p>The resource is created in the consumer cluster and synced to the provider — all authenticated through Keycloak.</p>
+<p>The resource is created in the consumer cluster and synced to the provider, all authenticated through Keycloak.</p>
 <hr />
 <h2 id="conclusion">Conclusion</h2>
 <p>In this (relatively short 😄) tutorial, we've seen how straightforward it is to swap out <code>kube-bind</code>'s embedded OIDC provider for Keycloak. With a real identity provider in place, you get proper user management, group-based access control, and token lifecycle management out of the box.</p>

@@ -6,15 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Information on the kube-bind release process.
-">
+        <meta name="description" content="kbind v2: bind provider APIs into consumer Kubernetes clusters.">
       
       
       
         <link rel="canonical" href="https://docs.kbind.dev/main/developers/publishing-a-release/">
       
       
-        <link rel="prev" href="../konnector/controllers/cluster/apiserviceexport/">
+        <link rel="prev" href="../konnector/controllers/synchronization/">
       
       
         <link rel="next" href="../testing-changes/">
@@ -60,7 +59,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Publishing a release - kbind" />
+<meta property="og:description" content="kbind v2: bind provider APIs into consumer Kubernetes clusters." />
+<meta property="og:image" content="https://docs.kbind.dev/main/assets/images/social/developers/publishing-a-release.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://docs.kbind.dev/main/developers/publishing-a-release/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Publishing a release - kbind" />
+<meta property="twitter:description" content="kbind v2: bind provider APIs into consumer Kubernetes clusters." />
+<meta property="twitter:image" content="https://docs.kbind.dev/main/assets/images/social/developers/publishing-a-release.png" />
+</head>
   
   
     
@@ -79,12 +91,23 @@
     <div data-md-component="skip">
       
         
-        <a href="#publishing-a-new-kube-bind-release" class="md-skip">
+        <a href="#publishing-a-release" class="md-skip">
           Skip to content
         </a>
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  This is the <strong>v2 development preview</strong>, not the default release.
+  <a href="https://docs.kbind.dev/latest/">Read the stable 0.x documentation.</a>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -446,6 +469,8 @@
           
         
       
+        
+      
     
     
     
@@ -480,6 +505,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
@@ -493,6 +523,76 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../community/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
               
             
           </ul>
@@ -685,6 +785,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -801,6 +909,62 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../usage/catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalog, issuance, and inventories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -829,7 +993,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -851,14 +1015,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -940,7 +1104,7 @@
   <span class="md-ellipsis">
     
   
-    CloudNativePG
+    Provisioning PostgreSQL Across Kubernetes Clusters with kbind
   
 
     
@@ -985,6 +1149,62 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moving from 0.x
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1326,6 +1546,8 @@
       
         
       
+        
+      
     
     
     
@@ -1390,6 +1612,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1409,8 +1635,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../backend/http/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -1424,8 +1651,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_4_2">
@@ -1437,6 +1670,8 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -1492,6 +1727,76 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../backend/oidc/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OIDC
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OIDC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
             
           </ul>
@@ -1594,6 +1899,8 @@
       
         
       
+        
+      
     
     
     
@@ -1653,7 +1960,7 @@
   <span class="md-ellipsis">
     
   
-    konnector
+    Konnector
   
 
     
@@ -1674,104 +1981,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../konnector/controllers/apiservicebinding/" class="md-nav__link">
+      <a href="../konnector/controllers/connection/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceBindings
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_5_2_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_5_2_3" id="__nav_5_5_2_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cluster
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_5_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5_2_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Cluster
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../konnector/controllers/cluster/clusterbinding/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ClusterBindings
+    Connection Controller
   
 
     
@@ -1792,14 +2009,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../konnector/controllers/cluster/apiservicenamespace/" class="md-nav__link">
+      <a href="../konnector/controllers/binding/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceNamespaces
+    Binding Controllers
   
 
     
@@ -1820,14 +2037,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../konnector/controllers/cluster/apiservicebinding/" class="md-nav__link">
+      <a href="../konnector/controllers/synchronization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceBindings
+    Synchronization Controllers
   
 
     
@@ -1836,42 +2053,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../konnector/controllers/cluster/apiserviceexport/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExports
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -1960,71 +2141,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#create-git-tags" class="md-nav__link">
+  <a href="#release-candidates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Create git Tags
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Create git Tags">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#prerequisite-make-sure-you-have-a-gpg-signing-key" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Prerequisite - Make Sure You Have a GPG Signing Key
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#create-the-tags" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Create the Tags
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#push-the-tags" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Push the Tags
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#create-a-release-branch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Create a Release Branch
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#if-its-a-new-minor-version" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        If it's a New Minor Version
+        Release candidates
       
     </span>
   </a>
@@ -2032,43 +2152,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#generate-release-notes" class="md-nav__link">
+  <a href="#documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Generate Release Notes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#revieweditpublish-the-release-in-github" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Review/Edit/Publish the Release in GitHub
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#trigger-documentation-deployment" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Trigger Documentation Deployment
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#notify" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Notify
+        Documentation
       
     </span>
   </a>
@@ -2200,25 +2287,7 @@
     
       
         
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
+          
         
       
     
@@ -2237,8 +2306,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/cli/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2252,8 +2322,9 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6_2">
@@ -2266,312 +2337,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_apiservice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind apiservice
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_cluster-identity/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind cluster-identity
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_collections/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind collections
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_deploy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind deploy
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_dev/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_dev_create/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev create
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_dev_delete/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev delete
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_dev_example/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_login/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind login
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_templates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind templates
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
           </ul>
@@ -2591,6 +2356,8 @@
     
     
       
+        
+          
         
       
     
@@ -2609,8 +2376,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/crd/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2624,8 +2392,9 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6_3">
@@ -2638,366 +2407,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3_1" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_3_1" id="__nav_6_3_1_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    kube-bind.io
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_3_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    kube-bind.io
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/apiconversions/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIConversion
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/apiservicebindings/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceBinding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/apiserviceexportrequests/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExportRequest
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/apiserviceexports/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExport
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/apiserviceexporttemplates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExportTemplate
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/apiservicenamespaces/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceNamespace
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/bindableresourcesrequests/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    BindableResourcesRequest
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/boundschemas/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    BoundSchema
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/clusterbindings/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ClusterBinding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/collections/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Collection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
               
             
           </ul>
@@ -3205,122 +2614,22 @@
   
 
 
-<h1 id="publishing-a-new-kube-bind-release">Publishing a New kube-bind Release</h1>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>You currently need write access to the <a href="https://github.com/kube-bind/kube-bind">kube-bind/kube-bind</a> repository to perform these
-tasks.</p>
-</div>
-<h2 id="create-git-tags">Create git Tags</h2>
-<h3 id="prerequisite-make-sure-you-have-a-gpg-signing-key">Prerequisite - Make Sure You Have a GPG Signing Key</h3>
-<ol>
-<li><a href="https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key">https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key</a></li>
-<li><a href="https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-gpg-key-to-your-github-account">https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-gpg-key-to-your-github-account</a></li>
-<li><a href="https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key">https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key</a></li>
-</ol>
-<h3 id="create-the-tags">Create the Tags</h3>
-<p>kube-bind has 3 go modules, and a unique tag is needed for each module every time we create a new release.</p>
-<ol>
-<li><code>git fetch</code> from the main kube-bind repository (kube-bind/kube-bind) to ensure you have the latest commits</li>
-<li>Tag the main module</li>
-<li>If your git remote for kube-bind/kube-bind is named something other than <code>upstream</code>, change <code>REF</code> accordingly</li>
-<li>
-<p>If you are creating a release from a release branch, change <code>main</code> in <code>REF</code> accordingly, or you can
-      make <code>REF</code> a commit hash.</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="True-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">REF</span><span class="o">=</span>upstream/main
-</span><span id="True-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">TAG</span><span class="o">=</span>v0.6.0
-</span><span id="True-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>git<span class="w"> </span>tag<span class="w"> </span>--sign<span class="w"> </span>--message<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$TAG</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$TAG</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$REF</span><span class="s2">&quot;</span>
+<h1 id="publishing-a-release">Publishing a release</h1>
+<p>v2 releases are driven by version tags. The Image workflow publishes versioned <code>konnector</code> and <code>backend</code> images plus the <code>konnector-v2</code> and <code>backend-v2</code> OCI charts. Final tags also publish CLI archives, prerelease tags do not update krew.</p>
+<h2 id="release-candidates">Release candidates</h2>
+<p>From the intended checkout, inspect the next release-candidate tag:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="True-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>go<span class="w"> </span>run<span class="w"> </span>./cmd/release<span class="w"> </span>-remote<span class="w"> </span>upstream<span class="w"> </span>-dry-run
 </span></code></pre></div>
-</li>
-<li>
-<p>Tag the <code>sdk</code> module, following the same logic as above for <code>REF</code> and <code>TAG</code></p>
-</li>
-</ol>
-<div class="language-shell highlight"><pre><span></span><code><span id="True-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="w">   </span><span class="nv">REF</span><span class="o">=</span>upstream/main
-</span><span id="True-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">   </span><span class="nv">TAG</span><span class="o">=</span>v0.6.0
-</span><span id="True-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">   </span>git<span class="w"> </span>tag<span class="w"> </span>--sign<span class="w"> </span>--message<span class="w"> </span><span class="s2">&quot;sdk/</span><span class="nv">$TAG</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;sdk/</span><span class="nv">$TAG</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$REF</span><span class="s2">&quot;</span>
-</span></code></pre></div>
-<ol>
-<li>
-<p>Tag the <code>cli</code> module, following the same logic as above for <code>REF</code> and <code>TAG</code></p>
-<div class="language-shell highlight"><pre><span></span><code><span id="True-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">REF</span><span class="o">=</span>upstream/main
-</span><span id="True-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nv">TAG</span><span class="o">=</span>v0.6.0
-</span><span id="True-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>git<span class="w"> </span>tag<span class="w"> </span>--sign<span class="w"> </span>--message<span class="w"> </span><span class="s2">&quot;cli/</span><span class="nv">$TAG</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;cli/</span><span class="nv">$TAG</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$REF</span><span class="s2">&quot;</span>
-</span></code></pre></div>
-</li>
-</ol>
-<h3 id="push-the-tags">Push the Tags</h3>
-<div class="language-shell highlight"><pre><span></span><code><span id="True-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">REMOTE</span><span class="o">=</span>upstream
-</span><span id="True-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nv">TAG</span><span class="o">=</span>v0.6.0
-</span><span id="True-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>git<span class="w"> </span>push<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$REMOTE</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$TAG</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;sdk/</span><span class="nv">$TAG</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;cli/</span><span class="nv">$TAG</span><span class="s2">&quot;</span>
-</span></code></pre></div>
-<h3 id="create-a-release-branch">Create a Release Branch</h3>
-<p>Set <code>REMOTE</code>, <code>REF</code>, and <code>VERSION</code> as appropriate.</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="True-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">REMOTE</span><span class="o">=</span>upstream
-</span><span id="True-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nv">REF</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$REMOTE</span><span class="s2">/main&quot;</span>
-</span><span id="True-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nv">VERSION</span><span class="o">=</span><span class="m">0</span>.6<span class="w"> </span><span class="c1"># e.g. 1.2</span>
-</span><span id="True-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span><span class="s2">&quot;release-</span><span class="nv">$VERSION</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$REF</span><span class="s2">&quot;</span>
-</span><span id="True-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>git<span class="w"> </span>push<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$REMOTE</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;release-</span><span class="nv">$VERSION</span><span class="s2">&quot;</span>
-</span></code></pre></div>
-<p>Once you tag and push the new release branch, don't forget to run the documentation deployment as described in <a href="#trigger-documentation-deployment">Trigger Documentation Deployment</a>.</p>
-<h2 id="if-its-a-new-minor-version">If it's a New Minor Version</h2>
-<p>If this is the first release of a new minor version (e.g. the last release was v0.7.x, and you are releasing the first
-0.8.x version), follow the following steps.</p>
-<p>Otherwise, you can skip to <a href="#generate-release-notes">Generate release notes</a>.</p>
-<h2 id="generate-release-notes">Generate Release Notes</h2>
-<p>To generate release notes from the information in PR descriptions you should use Kubernetes' <a href="https://github.com/kubernetes/release/tree/master/cmd/release-notes">release-notes</a> tool.
-This tool will use the <code>release-notes</code> blocks in PR descriptions and the <code>kind/</code> labels on those PRs to find user-facing changes and categorize them.
-You can run the command below to install the latest version of it:</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="True-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>go<span class="w"> </span>install<span class="w"> </span>k8s.io/release/cmd/release-notes@latest
-</span></code></pre></div>
-<p>To use <code>release-notes</code> you will need to generate a GitHub API token (Settings -&gt; Developers settings -&gt; Personal access tokens -&gt; Fine-grained tokens). A token with <em>Public Repositories (read-only)</em> repository access and no further permissions is sufficient. Store the token somewhere safe and export it as <code>GITHUB_TOKEN</code> environment variable.</p>
-<p>Then, run the <code>release-notes</code> tool (set <code>PREV_VERSION</code> to the version released before the one you have just released).</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="True-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nv">TAG</span><span class="o">=</span>v0.6.0
-</span><span id="True-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nv">PREV_TAG</span><span class="o">=</span>v0.5.1
-</span><span id="True-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>release-notes<span class="w"> </span><span class="se">\</span>
-</span><span id="True-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span>--required-author<span class="o">=</span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="True-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span>--org<span class="w"> </span>kube-bind<span class="w"> </span><span class="se">\</span>
-</span><span id="True-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span>--repo<span class="w"> </span>kube-bind<span class="w"> </span><span class="se">\</span>
-</span><span id="True-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">  </span>--branch<span class="w"> </span>main<span class="w"> </span><span class="se">\</span>
-</span><span id="True-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">  </span>--start-rev<span class="w"> </span><span class="nv">$PREV_TAG</span><span class="w"> </span><span class="se">\</span>
-</span><span id="True-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">  </span>--end-rev<span class="w"> </span><span class="nv">$TAG</span><span class="w"> </span><span class="se">\</span>
-</span><span id="True-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">  </span>--output<span class="w"> </span>CHANGELOG.md<span class="w"> </span>
-</span></code></pre></div>
-<p>Don't commit the <code>CHANGELOG.md</code> to the repository, just keep it around to update the release on GitHub (next step).</p>
-<h2 id="revieweditpublish-the-release-in-github">Review/Edit/Publish the Release in GitHub</h2>
-<p>The <a href="https://github.com/kube-bind/kube-bind/actions/workflows/goreleaser.yml">goreleaser</a> workflow automatically creates a draft GitHub release for each tag.</p>
-<ol>
-<li>Navigate to the draft release for the tag you just pushed. You'll be able to find it under the <a href="https://github.com/kube-bind/kube-bind/releases">releases</a> page.</li>
-<li>If the release notes have been pre-populated, delete them.</li>
-<li>Copy release notes from the <code>CHANGELOG.md</code> file you generated in the previous step.</li>
-<li>Publish the release.</li>
-</ol>
-<h2 id="trigger-documentation-deployment">Trigger Documentation Deployment</h2>
-<p>Documentation for the respective release branch needs to be triggered manually after the release branch has been pushed.</p>
-<ol>
-<li>Navigate to the <a href="https://github.com/kube-bind/kube-bind/actions/workflows/docs-gen-and-push.yaml">Generate and push docs</a> GitHub Action.</li>
-<li>Hit the "Run workflow" button, run workflow against <code>release-$VERSION</code>.</li>
-<li>Make sure the triggered workflow ran and deployed a new version of the documentation to <a href="https://docs.kube-bind.io/main">https://docs.kube-bind.io/main/</a>.</li>
-</ol>
-<h2 id="notify">Notify</h2>
-<ol>
-<li>Create an email addressed to kube-bind-dev@googlegroups.com with:<ol>
-<li>Subject: <code>[release] &lt;version&gt;</code> e.g. <code>[release] v0.5.0</code></li>
-<li>In the body, include noteworthy changes</li>
-<li>Provide a link to the release in GitHub for the full release notes</li>
-</ol>
-</li>
-<li>Post a message in the <a href="https://kubernetes.slack.com/archives/C021U8WSAFK">#kube-bind</a> Slack channel</li>
-</ol>
+<p>Only when ready to create and publish it, use the helper's <code>-push</code> option. The remote must point to the intended release repository.</p>
+<p>See the maintained <a href="https://github.com/kbind-dev/kbind/blob/main/docs/RELEASING.md">release procedure</a> for manual tags, final releases, and maintenance branches.</p>
+<h2 id="documentation">Documentation</h2>
+<p>The v2 docs publisher uses <code>v2</code> without changing the site's root redirect or <code>latest</code> alias. Tags do not automatically promote v2 documentation to the default. Local build and publishing instructions live in <code>docs/README.md</code>.</p>
 
 
 
 
 
 
-
-  
-  
 
 
 

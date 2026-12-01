@@ -6,15 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="kbind v2: bind provider APIs into consumer Kubernetes clusters.">
+      
       
       
         <link rel="canonical" href="https://docs.kbind.dev/main/developers/backend/oidc/">
       
       
-        <link rel="prev" href="../http/cluster-binding/">
+        <link rel="prev" href="../http/api-binding/">
       
       
-        <link rel="next" href="../../dev-environment/">
+        <link rel="next" href="../../konnector/">
       
       
         
@@ -57,7 +59,20 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="OIDC Authentication - kbind" />
+<meta property="og:description" content="kbind v2: bind provider APIs into consumer Kubernetes clusters." />
+<meta property="og:image" content="https://docs.kbind.dev/main/assets/images/social/developers/backend/oidc/index.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://docs.kbind.dev/main/developers/backend/oidc/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="OIDC Authentication - kbind" />
+<meta property="twitter:description" content="kbind v2: bind provider APIs into consumer Kubernetes clusters." />
+<meta property="twitter:image" content="https://docs.kbind.dev/main/assets/images/social/developers/backend/oidc/index.png" />
+</head>
   
   
     
@@ -82,6 +97,17 @@
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  This is the <strong>v2 development preview</strong>, not the default release.
+  <a href="https://docs.kbind.dev/latest/">Read the stable 0.x documentation.</a>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -443,6 +469,8 @@
           
         
       
+        
+      
     
     
     
@@ -477,6 +505,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
@@ -490,6 +523,76 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../community/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
               
             
           </ul>
@@ -682,6 +785,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -798,6 +909,62 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../usage/catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalog, issuance, and inventories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usage/gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -826,7 +993,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -848,14 +1015,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -937,7 +1104,7 @@
   <span class="md-ellipsis">
     
   
-    CloudNativePG
+    Provisioning PostgreSQL Across Kubernetes Clusters with kbind
   
 
     
@@ -982,6 +1149,62 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usage/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moving from 0.x
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usage/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1325,6 +1548,8 @@
       
         
       
+        
+      
     
     
     
@@ -1387,6 +1612,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1406,8 +1635,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../http/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -1421,8 +1651,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_4_2">
@@ -1434,6 +1670,8 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -1489,6 +1727,76 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OIDC
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OIDC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
             
           </ul>
@@ -1591,6 +1899,8 @@
       
         
       
+        
+      
     
     
     
@@ -1650,7 +1960,7 @@
   <span class="md-ellipsis">
     
   
-    konnector
+    Konnector
   
 
     
@@ -1671,104 +1981,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../konnector/controllers/apiservicebinding/" class="md-nav__link">
+      <a href="../../konnector/controllers/connection/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceBindings
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_5_2_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_5_2_3" id="__nav_5_5_2_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cluster
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_5_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5_2_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Cluster
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../konnector/controllers/cluster/clusterbinding/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ClusterBindings
+    Connection Controller
   
 
     
@@ -1789,14 +2009,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../konnector/controllers/cluster/apiservicenamespace/" class="md-nav__link">
+      <a href="../../konnector/controllers/binding/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceNamespaces
+    Binding Controllers
   
 
     
@@ -1817,14 +2037,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../konnector/controllers/cluster/apiservicebinding/" class="md-nav__link">
+      <a href="../../konnector/controllers/synchronization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceBindings
+    Synchronization Controllers
   
 
     
@@ -1833,42 +2053,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../konnector/controllers/cluster/apiserviceexport/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExports
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -2034,25 +2218,7 @@
     
       
         
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
+          
         
       
     
@@ -2071,8 +2237,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reference/cli/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2086,8 +2253,9 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6_2">
@@ -2100,312 +2268,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/cli/bind/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/cli/bind_apiservice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind apiservice
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/cli/bind_cluster-identity/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind cluster-identity
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/cli/bind_collections/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind collections
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/cli/bind_deploy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind deploy
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/cli/bind_dev/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/cli/bind_dev_create/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev create
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/cli/bind_dev_delete/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev delete
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/cli/bind_dev_example/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/cli/bind_login/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind login
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/cli/bind_templates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind templates
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
           </ul>
@@ -2425,6 +2287,8 @@
     
     
       
+        
+          
         
       
     
@@ -2443,8 +2307,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reference/crd/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2458,8 +2323,9 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6_3">
@@ -2472,366 +2338,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3_1" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_3_1" id="__nav_6_3_1_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    kube-bind.io
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_3_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    kube-bind.io
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/crd/kube-bind.io/apiconversions/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIConversion
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/crd/kube-bind.io/apiservicebindings/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceBinding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/crd/kube-bind.io/apiserviceexportrequests/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExportRequest
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/crd/kube-bind.io/apiserviceexports/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExport
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/crd/kube-bind.io/apiserviceexporttemplates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExportTemplate
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/crd/kube-bind.io/apiservicenamespaces/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceNamespace
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/crd/kube-bind.io/bindableresourcesrequests/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    BindableResourcesRequest
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/crd/kube-bind.io/boundschemas/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    BoundSchema
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/crd/kube-bind.io/clusterbindings/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ClusterBinding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/crd/kube-bind.io/collections/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Collection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
               
             
           </ul>
@@ -3040,127 +2546,76 @@
 
 
 <h1 id="oidc-authentication">OIDC Authentication</h1>
-<p>The kube-bind backend supports OpenID Connect (OIDC) authentication for securing API access. There are two modes of operation: external OIDC providers and an embedded OIDC provider for development.</p>
+<p>The kbind backend supports OpenID Connect (OIDC) authentication for securing API access. There are two modes of operation: external OIDC providers and an embedded OIDC provider for development.</p>
 <h2 id="external-oidc-provider-production">External OIDC Provider (Production)</h2>
-<p>For production deployments, use an external OIDC provider such as:
-- Dex
-- Keycloak 
-- Auth0
-- Google
-- Microsoft Azure AD
-- Any OIDC-compliant provider</p>
+<p>For production deployments, use an external OIDC provider such as:</p>
+<ul>
+<li>Dex</li>
+<li>Keycloak</li>
+<li>Auth0</li>
+<li>Google</li>
+<li>Microsoft Azure AD</li>
+<li>Any OIDC-compliant provider</li>
+</ul>
 <h3 id="configuration">Configuration</h3>
-<p>Configure the backend to use an external OIDC provider with these flags:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="True-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>--oidc-type<span class="o">=</span>external
-</span><span id="True-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>--oidc-issuer-url<span class="o">=</span>https://your-oidc-provider.com
-</span><span id="True-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>--oidc-issuer-client-id<span class="o">=</span>your-client-id
-</span><span id="True-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>--oidc-issuer-client-secret<span class="o">=</span>your-client-secret
-</span><span id="True-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>--oidc-callback-url<span class="o">=</span>https://your-backend.com/callback
-</span><span id="True-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>--oidc-authorize-url<span class="o">=</span>https://your-oidc-provider.com/auth
-</span><span id="True-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>--oidc-ca-file<span class="o">=</span>/path/to/ca-bundle.pem<span class="w">  </span><span class="c1"># Optional: for custom CA certificates</span>
-</span><span id="True-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>--oidc-allowed-groups<span class="o">=</span>group1,group2,group3<span class="w">  </span><span class="c1"># Optional: restrict access to specific groups</span>
-</span><span id="True-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>--oidc-allowed-users<span class="o">=</span>user1,user2,user3<span class="w">      </span><span class="c1"># Optional: restrict access to specific users</span>
+<p>Configure the backend using the v2 flags:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="True-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>./bin/backend<span class="w"> </span><span class="se">\</span>
+</span><span id="True-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>--external-url<span class="o">=</span>https://bind.example.com<span class="w"> </span><span class="se">\</span>
+</span><span id="True-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>--oidc-issuer-url<span class="o">=</span>https://your-oidc-provider.com<span class="w"> </span><span class="se">\</span>
+</span><span id="True-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>--oidc-client-id<span class="o">=</span>your-client-id<span class="w"> </span><span class="se">\</span>
+</span><span id="True-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span>--oidc-client-secret<span class="o">=</span><span class="s2">"</span><span class="nv">$OIDC_CLIENT_SECRET</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="True-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span>--oidc-redirect-url<span class="o">=</span>https://bind.example.com/api/auth/oidc/callback
 </span></code></pre></div>
-<p><strong>Note</strong>: When using external OIDC providers, at least one of <code>--oidc-allowed-groups</code> or <code>--oidc-allowed-users</code> must be specified for security reasons.</p>
+<p>Register the exact callback with your issuer. Use <code>--oidc-ca-file</code> for a private CA, <code>--oidc-username-claim</code> for the stable identity claim (default <code>sub</code>), and <code>--oidc-groups-claim</code> if groups should be recorded.</p>
 <h3 id="external-oidc-flow">External OIDC Flow</h3>
 <ol>
-<li>User initiates authentication by accessing a protected endpoint</li>
-<li>Backend redirects user to the external OIDC provider's authorization endpoint</li>
-<li>User authenticates with the OIDC provider</li>
-<li>OIDC provider redirects back to the backend's callback URL with authorization code</li>
-<li>Backend exchanges authorization code for ID token and access token</li>
-<li>Backend validates the tokens and establishes user session</li>
-<li>User can now access protected APIs with valid session</li>
+<li>User initiates authentication by accessing the gateway login page.</li>
+<li>Backend redirects to the OIDC authorization endpoint with state, nonce, and PKCE.</li>
+<li>User authenticates with the OIDC provider.</li>
+<li>Provider redirects to the backend callback with an authorization code.</li>
+<li>Backend exchanges the code, verifies the ID token, and issues a signed, encrypted session.</li>
+<li>User accesses protected APIs using the session cookie or token.</li>
 </ol>
 <h2 id="embedded-oidc-provider-development-only">Embedded OIDC Provider (Development Only)</h2>
-<p>For development and testing purposes, kube-bind includes an embedded OIDC provider that eliminates the need to set up an external authentication service.</p>
-<h3 id="configuration_1">Configuration</h3>
-<p>Configure the backend to use the embedded OIDC provider:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="True-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>--oidc-type<span class="o">=</span>embedded
-</span><span id="True-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>--oidc-callback-url<span class="o">=</span>https://your-backend.com/callback
-</span><span id="True-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>--oidc-issuer-url<span class="o">=</span>https://your-backend.com<span class="w">  </span><span class="c1"># The backend serves as the OIDC provider</span>
-</span><span id="True-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>--oidc-allowed-groups<span class="o">=</span>group1,group2,group3<span class="w">  </span><span class="c1"># Optional: restrict access to specific groups</span>
-</span><span id="True-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>--oidc-allowed-users<span class="o">=</span>user1,user2,user3<span class="w">      </span><span class="c1"># Optional: restrict access to specific users</span>
+<p>For development and testing, kbind includes an embedded provider that avoids setting up an external authentication service:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="True-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./bin/backend<span class="w"> </span>--oidc-mock<span class="w"> </span>--external-url<span class="o">=</span>http://localhost:8080
 </span></code></pre></div>
 <h3 id="embedded-oidc-flow">Embedded OIDC Flow</h3>
 <ol>
-<li>Backend starts up and initializes the embedded OIDC server using mockoidc</li>
-<li>The embedded OIDC server automatically generates:</li>
-<li>Client ID and client secret</li>
-<li>Signing keys for tokens</li>
-<li>OIDC discovery endpoints (<code>/.well-known/openid_configuration</code>)</li>
-<li>User initiates authentication by accessing a protected endpoint</li>
-<li>Backend redirects user to its own embedded OIDC authorization endpoint</li>
-<li>User authenticates with the embedded provider (typically accepts any credentials for development)</li>
-<li>Embedded OIDC provider redirects back to the backend's callback URL</li>
-<li>Backend validates the tokens (self-issued) and establishes user session</li>
-<li>User can now access protected APIs with valid session</li>
+<li>Backend initializes the mock OIDC issuer and its client credentials.</li>
+<li>User starts login through the gateway.</li>
+<li>The mock issuer auto-approves the fixed development identity.</li>
+<li>Backend completes the same callback and session flow.</li>
 </ol>
-<h3 id="development-mode-warning">Development Mode Warning</h3>
-<p>When using embedded OIDC, the backend displays a prominent warning message at startup to remind developers that this mode is not suitable for production use.</p>
+<p>The mock issuer uses a separate port. With port forwarding, expose that port as well as the gateway, see <a href="../#development-run-against-a-provider">Backend setup</a>.</p>
 <h2 id="security-considerations">Security Considerations</h2>
 <h3 id="external-oidc-production">External OIDC (Production)</h3>
 <ul>
-<li>Use HTTPS for all endpoints</li>
-<li>Validate OIDC provider certificates</li>
-<li>Use strong client secrets</li>
-<li>Configure proper redirect URI restrictions</li>
-<li>Monitor for security updates to the OIDC provider</li>
+<li>Use HTTPS for all endpoints and validate provider certificates.</li>
+<li>Use strong client secrets and exact redirect URI restrictions.</li>
+<li>Share both signing and encryption keys across gateway replicas.</li>
+<li>Configure the TLS proxy to add <code>Secure</code> to session and login-state cookies: the HTTP backend does not infer it from <code>externalURL</code> or forwarded headers.</li>
+<li>Monitor for security updates to the OIDC provider.</li>
 </ul>
 <h3 id="embedded-oidc-development-only">Embedded OIDC (Development Only)</h3>
 <ul>
-<li><strong>NEVER use in production</strong> - provides no real security</li>
-<li>Accepts any credentials for authentication</li>
-<li>Intended only for local development and testing</li>
-<li>Does not persist user data between restarts</li>
+<li><strong>Never use in production</strong>: every login is auto-approved.</li>
+<li>It is intended only for isolated local development and testing.</li>
+<li>It does not model distinct users or production authorization.</li>
 </ul>
 <h2 id="access-control">Access Control</h2>
-<p>The kube-bind backend provides fine-grained access control through OIDC group and user-based authorization. When a user successfully authenticates via OIDC, the backend automatically creates RBAC resources to control access to cluster binding operations.</p>
-<h3 id="access-control-flags">Access Control Flags</h3>
-<ul>
-<li><code>--oidc-allowed-groups</code>: List of OIDC groups allowed to access bindings inside the cluster. Users must be members of at least one of these groups to gain access.</li>
-<li><code>--oidc-allowed-users</code>: List of specific OIDC users allowed to access bindings inside the cluster.</li>
-</ul>
-<p><strong>Important</strong>: For external OIDC providers, at least one of these flags must be specified. This validation ensures that access control is properly configured in production environments.</p>
-<h3 id="how-access-control-works">How Access Control Works</h3>
-<ol>
-<li><strong>RBAC Resource Creation</strong>: For each cluster, the controller automatically creates:</li>
-<li>A <code>ClusterRole</code> named <code>kube-bind-oidc-user</code> with permissions to perform binding operations</li>
-<li>
-<p>A <code>ClusterRoleBinding</code> that binds the role to the specified groups and users</p>
-</li>
-<li>
-<p><strong>Group-based Access</strong>: Users who are members of groups listed in <code>--oidc-allowed-groups</code> are granted access via RBAC subject entries of kind <code>Group</code>.</p>
-</li>
-<li>
-<p><strong>User-based Access</strong>: Individual users listed in <code>--oidc-allowed-users</code> are granted access via RBAC subject entries of kind <code>User</code>.</p>
-</li>
-<li>
-<p><strong>Embedded OIDC Special Behavior</strong>: When using embedded OIDC (<code>--oidc-type=embedded</code>), the <code>system:authenticated</code> group is automatically added to the allowed groups list, providing access to all authenticated users during development.</p>
-</li>
-</ol>
-<h3 id="example-configuration">Example Configuration</h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="True-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Restrict access to specific groups and users</span>
-</span><span id="True-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>--oidc-allowed-groups<span class="o">=</span>kube-bind-admins,platform-team
-</span><span id="True-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>--oidc-allowed-users<span class="o">=</span>admin@example.com,operator@example.com
-</span></code></pre></div>
-<p>This configuration would create RBAC bindings allowing:
-- All members of the <code>kube-bind-admins</code> group
-- All members of the <code>platform-team</code> group<br />
-- The specific users <code>admin@example.com</code> and <code>operator@example.com</code></p>
+<p>v2 does not have <code>--oidc-allowed-groups</code> or <code>--oidc-allowed-users</code>. OIDC groups are identity metadata, not per-Export authorization. All authenticated gateway callers can bind ready Exports and read the provider's inventories. Control access to the gateway accordingly, do not assume the old group-based binding policy is still enforced.</p>
+<p>Provider-cluster bearer tokens can additionally be authenticated using <code>--kubernetes-auth</code> and TokenReview. This does not replace gateway OIDC login configuration. See <a href="../http/#authentication-conventions">authentication conventions</a>.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="common-issues">Common Issues</h3>
 <ol>
-<li><strong>Certificate validation failures</strong>: Use <code>--oidc-ca-file</code> to specify custom CA certificates</li>
-<li><strong>Callback URL mismatches</strong>: Ensure the callback URL matches what's configured in your OIDC provider</li>
-<li><strong>Token validation errors</strong>: Check that the issuer URL matches between provider and backend configuration</li>
-<li><strong>Network connectivity</strong>: Verify the backend can reach the external OIDC provider</li>
-<li><strong>Access control validation errors</strong>: When using external OIDC, ensure at least one of <code>--oidc-allowed-groups</code> or <code>--oidc-allowed-users</code> is specified</li>
+<li><strong>Certificate validation failures</strong>: configure <code>--oidc-ca-file</code> with the issuer's trusted CA.</li>
+<li><strong>Callback URL mismatches</strong>: register <code>/api/auth/oidc/callback</code> at the public gateway URL.</li>
+<li><strong>Token validation errors</strong>: confirm the issuer URL and configured username claim.</li>
+<li><strong>Network connectivity</strong>: verify both browser and backend can reach the issuer.</li>
+<li><strong>Sessions lost across replicas/restarts</strong>: configure both shared session keys.</li>
 </ol>
-<h3 id="debug-logging">Debug Logging</h3>
-<p>Enable debug logging to troubleshoot OIDC issues:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="True-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>--v<span class="o">=</span><span class="m">2</span><span class="w">  </span><span class="c1"># Increase verbosity for more detailed logs</span>
-</span></code></pre></div>
+<p>See the <a href="../http/">backend reference</a> for complete flags and cookie lifetimes.</p>
 
 
 

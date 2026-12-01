@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Overview over the general resource synchronization logic and different isolation modes.
+        <meta name="description" content="Resource synchronization, ownership, and lifecycle between consumer and provider clusters.
 ">
       
       
@@ -17,7 +17,7 @@
         <link rel="prev" href="../api-concepts/">
       
       
-        <link rel="next" href="../integrations/">
+        <link rel="next" href="../catalog/">
       
       
         
@@ -60,7 +60,22 @@
 
     
     
-  </head>
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Resource Synchronization - kbind" />
+<meta property="og:description" content="Resource synchronization, ownership, and lifecycle between consumer and provider clusters.
+" />
+<meta property="og:image" content="https://docs.kbind.dev/main/assets/images/social/usage/synchronization.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://docs.kbind.dev/main/usage/synchronization/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Resource Synchronization - kbind" />
+<meta property="twitter:description" content="Resource synchronization, ownership, and lifecycle between consumer and provider clusters.
+" />
+<meta property="twitter:image" content="https://docs.kbind.dev/main/assets/images/social/usage/synchronization.png" />
+</head>
   
   
     
@@ -85,6 +100,17 @@
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  This is the <strong>v2 development preview</strong>, not the default release.
+  <a href="https://docs.kbind.dev/latest/">Read the stable 0.x documentation.</a>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -446,6 +472,8 @@
           
         
       
+        
+      
     
     
     
@@ -480,6 +508,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
@@ -493,6 +526,76 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../community/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
               
             
           </ul>
@@ -687,6 +790,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -849,17 +960,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#cluster-namespaces" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cluster Namespaces
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#sync-direction" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -906,14 +1006,58 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Cluster Isolation">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ownership-and-conflicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ownership and conflicts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-secrets-and-configmaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Secrets and ConfigMaps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heartbeat-and-disengagement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heartbeat and disengagement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unbinding-and-deletion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unbinding and deletion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unbinding and deletion">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#namespaced" class="md-nav__link">
+  <a href="#delete-one-consumer-instance" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Namespaced
+        Delete one consumer instance
       
     </span>
   </a>
@@ -921,22 +1065,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#cluster-scoped" class="md-nav__link">
+  <a href="#delete-a-binding" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cluster-Scoped
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Cluster-Scoped">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#none-strategy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        None Strategy
+        Delete a binding
       
     </span>
   </a>
@@ -944,29 +1076,13 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#prefixed-strategy" class="md-nav__link">
+  <a href="#delete-the-connection-last" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prefixed Strategy
+        Delete the Connection last
       
     </span>
   </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#namespaced-strategy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Namespaced Strategy
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -979,6 +1095,62 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalog, issuance, and inventories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1018,7 +1190,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1040,14 +1212,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1129,7 +1301,7 @@
   <span class="md-ellipsis">
     
   
-    CloudNativePG
+    Provisioning PostgreSQL Across Kubernetes Clusters with kbind
   
 
     
@@ -1174,6 +1346,62 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moving from 0.x
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1512,6 +1740,8 @@
       
         
       
+        
+      
     
     
     
@@ -1576,6 +1806,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1595,8 +1829,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../developers/backend/http/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -1610,8 +1845,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_4_2">
@@ -1623,6 +1864,8 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -1678,6 +1921,76 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../developers/backend/oidc/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OIDC
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OIDC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
             
           </ul>
@@ -1780,6 +2093,8 @@
       
         
       
+        
+      
     
     
     
@@ -1839,7 +2154,7 @@
   <span class="md-ellipsis">
     
   
-    konnector
+    Konnector
   
 
     
@@ -1860,104 +2175,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../developers/konnector/controllers/apiservicebinding/" class="md-nav__link">
+      <a href="../../developers/konnector/controllers/connection/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceBindings
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_5_2_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_5_2_3" id="__nav_5_5_2_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cluster
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_5_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5_2_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Cluster
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../developers/konnector/controllers/cluster/clusterbinding/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ClusterBindings
+    Connection Controller
   
 
     
@@ -1978,14 +2203,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../developers/konnector/controllers/cluster/apiservicenamespace/" class="md-nav__link">
+      <a href="../../developers/konnector/controllers/binding/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceNamespaces
+    Binding Controllers
   
 
     
@@ -2006,14 +2231,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../developers/konnector/controllers/cluster/apiservicebinding/" class="md-nav__link">
+      <a href="../../developers/konnector/controllers/synchronization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    APIServiceBindings
+    Synchronization Controllers
   
 
     
@@ -2022,42 +2247,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../developers/konnector/controllers/cluster/apiserviceexport/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExports
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -2223,25 +2412,7 @@
     
       
         
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
+          
         
       
     
@@ -2260,8 +2431,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/cli/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2275,8 +2447,9 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6_2">
@@ -2289,312 +2462,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_apiservice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind apiservice
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_cluster-identity/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind cluster-identity
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_collections/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind collections
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_deploy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind deploy
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_dev/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_dev_create/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev create
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_dev_delete/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev delete
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_dev_example/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind dev example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_login/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind login
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/cli/bind_templates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    bind templates
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
           </ul>
@@ -2614,6 +2481,8 @@
     
     
       
+        
+          
         
       
     
@@ -2632,8 +2501,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/crd/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2647,8 +2517,9 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6_3">
@@ -2661,366 +2532,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3_1" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_3_1" id="__nav_6_3_1_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    kube-bind.io
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_3_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    kube-bind.io
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/apiconversions/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIConversion
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/apiservicebindings/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceBinding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/apiserviceexportrequests/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExportRequest
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/apiserviceexports/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExport
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/apiserviceexporttemplates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceExportTemplate
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/apiservicenamespaces/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    APIServiceNamespace
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/bindableresourcesrequests/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    BindableResourcesRequest
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/boundschemas/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    BoundSchema
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/clusterbindings/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ClusterBinding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/crd/kube-bind.io/collections/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Collection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
               
             
           </ul>
@@ -3229,134 +2740,172 @@
 
 
 <h1 id="resource-synchronization">Resource Synchronization</h1>
-<p>This document describes the way kube-bind synchronizes Kubernetes resources across clusters.</p>
+<p>This section outlines how kbind synchronizes objects between two kinds of clusters:</p>
+<ul>
+<li>The <strong>provider cluster</strong> is run by a service provider and hosts a service, operator, or other Kubernetes API. The optional backend offers these APIs through a catalog.</li>
+<li>The <strong>consumer clusters</strong> are where end users consume services/APIs offered by providers.</li>
+</ul>
+<p>There is a 1:n relationship: one provider can serve many consumer clusters.</p>
 <h2 id="overview">Overview</h2>
-<p>kube-bind synchronizes objects between two kinds of clusters:</p>
-<ul>
-<li>The <strong>provider cluster</strong> is run by a service provider and hosts a service, operator, or any other kind of Kubernetes API. This is also where there kube-bind <strong>backend</strong> is running in order to offer these APIs to consumers.</li>
-<li>The <strong>consumer clusters</strong> are where endusers consume services/APIs offered by providers.</li>
-</ul>
-<p>There exists a 1:n relationship, where one provider cluster can be connected to from many different consumer clusters.</p>
-<h3 id="cluster-namespaces">Cluster Namespaces</h3>
-<p>In kube-bind, each successful <code>bind</code> operation yields a new, so-called "cluster namespace" on the provider cluster. This namespace contains all kube-bind-related resources, like <code>APIServiceExports</code> or <code>BoundSchemas</code> and is communicated to the consumer by being included in the provided kubeconfig.</p>
-<p>By default the cluster namespaces are named <code>kube-bind-[random string]</code>, like <code>kube-bind-hd73s</code>. Their name also serves as a unique identifier for this "contract" between consumer and provider and is used in other places, for example as a prefix in the <code>prefixed</code> cluster isolation mode.</p>
+<p>The konnector turns managed consumer CRDs into per-resource sync controllers. A Ready Connection supplies the provider client, and a Ready Binding or ClusterBinding selects which consumer instances participate. See <a href="../api-concepts/">API concepts</a> for scope, schema delivery, and overlapping-binding restrictions.</p>
 <h3 id="sync-direction">Sync Direction</h3>
-<p>In the kube-bind architecture, the consumer clusters represent the source of truth (the actual desired state by the enduser) and the provider clusters merely contain copies of those objects.</p>
-<p>During the synchronization,</p>
-<ul>
-<li>the <strong>spec</strong> (desired state) of an object is copied from the consumer cluster to the provider and</li>
-<li>the <strong>status</strong> (if any) is copied in the opposite direction, to the consumer.</li>
-</ul>
-<p>kube-bind will continuously watch the object and its copy on both clusters and update the other side as needed.</p>
+<p>The consumer clusters represent the source of truth for desired state, and the provider holds copies of those objects. During synchronization, spec is copied from consumer to provider and status is copied in the opposite direction.</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Direction</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bound instance <code>spec</code></td>
+<td>Consumer → provider</td>
+<td>Server-side apply using field manager <code>kbind-konnector</code>, with force ownership after the object-ownership check.</td>
+</tr>
+<tr>
+<td>Bound instance <code>status</code></td>
+<td>Provider → consumer</td>
+<td>Copies the provider status through the consumer status subresource.</td>
+</tr>
+<tr>
+<td>Related Secret/ConfigMap payload</td>
+<td>Configured per entry</td>
+<td>Server-side apply using <code>kbind-konnector-related</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Instance namespace/name are unchanged. The engine does not copy arbitrary consumer labels, annotations, owner references, or finalizers to the provider, it writes its own management and ownership metadata. Top-level fields other than <code>spec</code> are not a generic object replication interface.</p>
+<p>Status is copied when the provider object contains it. Absence of provider status does not actively clear an existing consumer status. APIs intended for status round-tripping need an appropriate status schema/subresource on the consumer.</p>
+<p>Consumer changes and provider watch events drive synchronization. Provider events also allow desired consumer specs to repair provider drift. There are periodic resyncs as a backstop, this is asynchronous reconciliation, not a cross-cluster transaction or a synchronous admission guarantee.</p>
 <h3 id="connectivity">Connectivity</h3>
-<p>The object synchronization logic lives in the kube-bind <strong>konnector</strong>, a Kubernetes agent that runs on each <em>consumer cluster</em>. It reads a local Secret that contains a kubeconfig pointing to <strong>a specific namespace</strong> on the <em>provider cluster</em>. In this namespace the konnector will find all resources describing the resources to sync (chiefly <code>APIServiceExports</code>, <code>APIServiceNamespaces</code> and  <code>BoundSchemas</code>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This kubeconfig is automatically generated as part of the <code>kubectl bind</code> handshake with a service provider.</p>
-</div>
-<p>This design allows consumer clusters to be mostly firewalled off, but requires provider clusters to not only be reachable from all consumers, but also to ensure multiple consumers do not conflict with each other. This is achieved by a combination of RBAC and isolation modes, which are described further down in this document.</p>
+<p>The object synchronization logic lives in the konnector, an agent running on each consumer cluster. It reads a local Secret containing a kubeconfig for the provider. Connections and bindings in the consumer describe what to synchronize.</p>
+<p>This design allows consumer clusters to be mostly firewalled off, but requires provider API servers to be reachable from consumers. No inbound provider connection to the consumer is needed for core synchronization.</p>
 <h3 id="rbac">RBAC</h3>
-<p>Great care must be taken to ensure multiple consumers do not collide with each other on a single provider cluster. To achieve this, kube-bind offers two different informer scoping options:</p>
-<ul>
-<li><code>namespaced</code> will make the konnector watch and inform on each relevant namespace on the provider cluster individually.</li>
-<li><code>cluster</code> will instead make the konnector use a cluster-scoped (global) informer. This scoping method requires the konnector to have much wider permissions, but is more performant.</li>
-</ul>
-<p>Regardless of scoping mode, the konnector itself will take care to not overwrite/touch other consumers' objects. This however does not mean that an attacker with access to the konnector kubeconfig could not exploit an RBAC policy that is too wide.</p>
+<p>Provider credentials govern what the konnector may access. Object ownership checks do not protect against direct use of overprivileged credentials. A namespaced Binding restricts sync selection but does not make the current dynamic informers namespace-scoped. See <a href="../../developers/konnector/#rbac-and-credentials">RBAC and credentials</a>.</p>
 <h2 id="cluster-isolation">Cluster Isolation</h2>
-<p>This section outlines how kube-bind deals with differently scoped Kubernetes objects.</p>
-<p>In Kubernetes, an object can be either namespaced or cluster-scoped. This scope greatly affects how kube-bind processes the object.</p>
-<h3 id="namespaced">Namespaced</h3>
-<p>For namespaced objects (like a <code>Deployment</code>), kube-bind will map the consumer-side namespace to a unique, but random provider-side namespace: first the konnector will create an <code>APIServiceNamespace</code> object on the provider cluster (inside the cluster namespace), with the name of the consumer-side namespace (so a namespace <code>app1</code> will lead to an <code>APIServiceNamespace</code> <code>app1</code> in the cluster namespace). After this, the konnector waits until the backend has assigned this <code>APIServiceNamespace</code> a provider-side namespace to use. Once that namespace is present in the <code>APIServiceNamespace</code>'s status, the konnector will use it for all objects originating in the same consumer-side namespace.</p>
-<p>In YAML, this means</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="True-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># consumer-side object</span>
-</span><span id="True-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="True-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider.example.com/v1</span>
-</span><span id="True-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MangoDB</span>
-</span><span id="True-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nt">metadata</span><span class="p">:</span>
-</span><span id="True-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-first-db</span>
-</span><span id="True-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">team1</span>
-</span><span id="True-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="True-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">large</span>
+<p>Namespaced resources retain the same namespace and name on each side. Cluster-scoped resources remain cluster-scoped. The built-in v2 mapper does not provide <code>Prefixed</code> or <code>Namespaced</code> isolation strategies, choose compatible provider namespaces, credentials, or dedicated clusters/workspaces instead.</p>
+<h2 id="ownership-and-conflicts">Ownership and conflicts</h2>
+<p>Provider instance copies carry:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="True-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="True-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
+</span><span id="True-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">core.kbind.io/managed</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
+</span><span id="True-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">annotations</span><span class="p">:</span>
+</span><span id="True-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">core.kbind.io/consumer-cluster-uid</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;consumer-cluster-uid&gt;"</span>
+</span><span id="True-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="nt">core.kbind.io/consumer-object-uid</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;consumer-object-uid&gt;"</span>
 </span></code></pre></div>
-<p>will lead to</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="True-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># provider-side objects</span>
-</span><span id="True-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="True-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kube-bind.io/v1alpha2</span>
-</span><span id="True-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">APIServiceNamespace</span>
-</span><span id="True-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nt">metadata</span><span class="p">:</span>
-</span><span id="True-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">team1</span><span class="w">                </span><span class="c1"># name of the namespace from the consumer</span>
-</span><span id="True-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kube-bind-hd73d</span><span class="w"> </span><span class="c1"># cluster namespace</span>
-</span><span id="True-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nt">spec</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
-</span><span id="True-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nt">status</span><span class="p">:</span>
-</span><span id="True-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span><span class="c1"># a common implementation in the backend is to construct the provider-side</span>
-</span><span id="True-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span><span class="c1"># namespace by just concatenating the two values, like so:</span>
-</span><span id="True-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kube-bind-hd73d-team1</span>
-</span><span id="True-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
-</span><span id="True-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nn">---</span>
-</span><span id="True-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
-</span><span id="True-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Namespace</span>
-</span><span id="True-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="nt">metadata</span><span class="p">:</span>
-</span><span id="True-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kube-bind-hd73d-team1</span>
-</span><span id="True-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
-</span><span id="True-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="nn">---</span>
-</span><span id="True-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider.example.com/v1</span>
-</span><span id="True-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MangoDB</span>
-</span><span id="True-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="nt">metadata</span><span class="p">:</span>
-</span><span id="True-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-first-db</span>
-</span><span id="True-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kube-bind-hd73d-team1</span>
-</span><span id="True-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="True-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">large</span>
-</span></code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>For natively namespaced resources (those that are namespaced in both the provider and consumer cluster), this is always the strategy being used by the konnector. The other isolation modes only influence how the konnector deals with cluster-scoped objects in the consumer cluster.</p>
-</div>
-<h3 id="cluster-scoped">Cluster-Scoped</h3>
-<p>Cluster-scoped objects require a different approach to isolation than namespaced objects. kube-bind offers three different so-called isolation strategies to deal with them. The strategy to use is configured globally via the <code>--isolation</code> CLI flag on the kube-bind backend and will from there affect all services offered by that backend.</p>
-<h4 id="none-strategy">None Strategy</h4>
-<p>The <code>none</code> strategy provides no consumer-separation at all. Any cluster-scoped object on the consumer side is copied 1:1 to the provider side.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Due to the obvious downsides of this approach, <code>none</code> should be used only in special circumstances.</p>
-</div>
-<h4 id="prefixed-strategy">Prefixed Strategy</h4>
-<p>The <code>prefixed</code> strategy is kube-bind's default strategy and will use the name of the cluster namespace as a prefix for object names.</p>
-<p>In YAML, this means</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="True-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># consumer-side</span>
-</span><span id="True-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider.example.com/v1</span>
-</span><span id="True-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MangoDB</span>
-</span><span id="True-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nt">metadata</span><span class="p">:</span>
-</span><span id="True-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-first-db</span>
-</span><span id="True-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="True-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">large</span>
-</span></code></pre></div>
-<p>will lead to</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="True-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># provider-side</span>
-</span><span id="True-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">provider.example.com/v1</span>
-</span><span id="True-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MangoDB</span>
-</span><span id="True-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">metadata</span><span class="p">:</span>
-</span><span id="True-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kube-bind-hd73d-my-first-db</span>
-</span><span id="True-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="True-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">large</span>
-</span></code></pre></div>
-<p>This strategy works well for separating objects, but</p>
+<p>The ownership check uses <strong>both UIDs</strong>, not just the managed label or the object's name. Instance ownership is tied to the source object, not to a Binding UID.</p>
+<p><code>spec.conflictPolicy</code> on a binding controls a preexisting provider target:</p>
 <ul>
-<li>requires a broad RBAC policy, which will always grant too many permissions, and</li>
-<li>would technically break for Kubernetes objects with names close to the maximum allowed length (253 characters).</li>
+<li><strong><code>Fail</code></strong> (default): leave the target untouched and report a conflict.</li>
+<li><strong><code>Adopt</code></strong>: take ownership only when both consumer ownership annotations are absent. This can overwrite fields through forced server-side apply, so use it only after reviewing the existing object.</li>
+<li>Neither policy takes an object carrying another consumer/object's ownership markers. Partial markers also count as foreign ownership.</li>
 </ul>
-<h4 id="namespaced-strategy">Namespaced Strategy</h4>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Not to be confused with the strategy used for natively namespaced resources, described earlier.</p>
-</div>
-<p>The <code>namespaced</code> strategy will convert cluster-scoped objects into namespaced ones.</p>
-<p>For this to work, the original CRD on the provider cluster has to be <strong>namespaced</strong>. The backend will turn it into a cluster-scoped CRD (stored in the <code>BoundSchema</code>), so on the consumer cluster, all objects are cluster-scoped.</p>
-<p>During synchronization, the konnector will then place each cluster-scoped object into the cluster namespace (<code>kube-bind-hd73d</code>) on the provider side.</p>
-<p>This strategy provides excellent isolation between consumers, but requires that the original CRD from the provider still makes sense to the consumer when it's suddenly cluster-scoped. For example, if references were to be used, especially to Secrets in the same namespace, this concept would get mangled to some degree during the synchronization.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>At the moment, when the backend is started with <code>--isolation=namespaced</code>, it will convert <strong>all namespaced CRDs</strong> in all ServiceExports to become cluster-scoped on the consumer side, even if you intended for a namespaced CRD to stay namespaced on both sides of the sync.</p>
-</div>
+<p>A conflict produces <code>core.kbind.io/conflict</code> on the consumer instance and a Warning Event (<code>ForeignObjectExists</code> or <code>OwnedByAnother</code>). A best-effort <code>Synced=False</code> instance condition may be pruned by the API's status schema, the annotation is the durable diagnostic.</p>
+<p>Bindings count conflict annotations on a periodic reconciliation, normally every 30 seconds. <code>Conflicts=True</code> does not necessarily make <code>Ready</code> or <code>Synced</code> false, and unrelated objects can continue syncing.</p>
+<p>Deleting a conflicting consumer object does not delete the foreign provider object. Recreating an orphaned consumer instance gives it a new UID, so its retained provider copy will not automatically become owned by the new instance.</p>
+<h2 id="related-secrets-and-configmaps">Related Secrets and ConfigMaps</h2>
+<p>Add <code>spec.relatedResources</code> to either binding kind:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="True-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">relatedResources</span><span class="p">:</span>
+</span><span id="True-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+</span><span id="True-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">resource</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">secrets</span>
+</span><span id="True-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">direction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FromProvider</span>
+</span><span id="True-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nt">selector</span><span class="p">:</span>
+</span><span id="True-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">      </span><span class="nt">labelSelector</span><span class="p">:</span>
+</span><span id="True-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">        </span><span class="nt">matchLabels</span><span class="p">:</span>
+</span><span id="True-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">          </span><span class="nt">widgets.example.org/related</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
+</span><span id="True-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+</span><span id="True-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nt">resource</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">configmaps</span>
+</span><span id="True-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="nt">direction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FromConsumer</span>
+</span><span id="True-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="nt">selector</span><span class="p">:</span>
+</span><span id="True-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">      </span><span class="nt">names</span><span class="p">:</span>
+</span><span id="True-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">widget-settings</span>
+</span></code></pre></div>
+<p>Use the core group (<code>""</code>), only <code>secrets</code> and <code>configmaps</code> are supported. <code>FromProvider</code> copies provider → consumer, <code>FromConsumer</code> copies consumer → provider.</p>
+<p>Selection and copying are deliberately simple:</p>
+<ul>
+<li>A Binding selects within its namespace, a ClusterBinding lists across namespaces.</li>
+<li>Names match exactly. If names and a label selector are both provided, <strong>both</strong> must match.</li>
+<li>An omitted/empty selector matches everything in scope. Avoid this for Secrets.</li>
+<li>Selection is independent of individual API instances. There is no JSONPath/reference following or owner-reference traversal.</li>
+<li>Namespace/name are preserved. The payload fields copied are <code>data</code>, <code>stringData</code>, <code>binaryData</code>, <code>type</code>, and <code>immutable</code> when present, not arbitrary source metadata.</li>
+<li>Copies carry the binding UID in <code>core.kbind.io/related-binding</code>.</li>
+<li>A target with a different or absent related-binding marker is left untouched, even under <code>conflictPolicy: Adopt</code>. These collisions are silently skipped and are not included in instance conflict counts.</li>
+</ul>
+<p>Related-resource sync runs in binding reconciliation, normally every 30 seconds, rather than using the instance watch path. Source changes may take that long to appear.</p>
+<p>Copies belonging to the binding are deleted when they no longer match the current selector or when the binding is deleted. Source objects are not deleted. Use <strong>one entry per resource kind and direction</strong>: current garbage collection is keyed by binding UID and kind, not individual selector, so multiple entries for the same target kind/direction can delete each other's copies. Likewise, removing an entire entry does not run cleanup for that removed entry, clean up its copies before removing it.</p>
+<p>Related copies are not exempted by an instance's deletion policy. Namespace creation and source/target RBAC are still required. Review who can label provider Secrets before selecting them into consumers.</p>
+<h2 id="heartbeat-and-disengagement">Heartbeat and disengagement</h2>
+<p>On a successful Connection reconciliation, normally every 30 seconds, the engine creates or renews a plain <code>coordination.k8s.io/v1</code> Lease on the provider:</p>
+<ul>
+<li>Namespace: the provider kubeconfig's current-context namespace, or <code>kbind</code> if unset.</li>
+<li>Name: Connection name plus <code>-</code> and the first ten characters of the local cluster UID.</li>
+<li><code>holderIdentity</code>: the full consumer cluster UID.</li>
+<li><code>leaseDurationSeconds</code>: <code>60</code>.</li>
+<li>Managed label and consumer-UID/Connection annotations.</li>
+</ul>
+<p>This heartbeat is distinct from the konnector's consumer-side leader-election Lease. Heartbeat failure is best-effort: it does not block instance sync or make the Connection unready. The core neither reaps expired Leases nor garbage-collects abandoned consumers based on them, that requires an optional <a href="../../developers/backend/">backend</a> reaper or your own operations.</p>
+<p>When a Connection becomes not Ready, the provider cache is disengaged and its per-API instance syncers stop. When it becomes Ready again, syncers are rebuilt against the newly engaged provider. Objects and CRDs are not deleted merely because connectivity is lost. This is different from unbinding.</p>
+<p>There is no <code>suspend</code> field. Do not use credential corruption as a pause mechanism. For planned downtime, stop the konnector and understand that existing finalizers remain, for permanent removal, use the cleanup sequence below.</p>
+<h2 id="unbinding-and-deletion">Unbinding and deletion</h2>
+<h3 id="delete-one-consumer-instance">Delete one consumer instance</h3>
+<p>The engine places <code>core.kbind.io/syncer</code> on the consumer instance before its first provider write. On normal deletion it:</p>
+<ol>
+<li>Reads the provider target and checks both ownership UIDs.</li>
+<li>Deletes only a copy it owns.</li>
+<li>Waits for the provider object to disappear before releasing the consumer finalizer.</li>
+</ol>
+<p>An unreachable provider or a provider-side finalizer can therefore hold normal instance deletion open.</p>
+<p>To keep an instance's provider copy, set the exact annotation value <strong>before</strong> deleting the consumer instance or unbinding:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="True-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>consumer<span class="w"> </span>-n<span class="w"> </span>team-a<span class="w"> </span>annotate<span class="w"> </span>widget<span class="w"> </span>my-widget<span class="w"> </span><span class="se">\</span>
+</span><span id="True-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>core.kbind.io/deletion-policy<span class="o">=</span>Orphan<span class="w"> </span>--overwrite
+</span></code></pre></div>
+<p><code>Orphan</code> releases the instance finalizer without deleting the provider copy. It does not remove the provider ownership markers and does not keep a consumer instance alive when its CRD is deleted.</p>
+<h3 id="delete-a-binding">Delete a binding</h3>
+<p>Bindings use <code>core.kbind.io/cleanup</code>. Deleting one stops it being selected for new instance sync and runs cleanup:</p>
+<table>
+<thead>
+<tr>
+<th>Deleted object</th>
+<th>Expected cleanup when no other binding lists the API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Namespaced Binding</td>
+<td>Delete owned provider instance copies in that namespace, release consumer instance finalizers, retain the shared CRD and consumer instances.</td>
+</tr>
+<tr>
+<td>ClusterBinding</td>
+<td>Drain instances across the API, then delete the consumer CRD, which deletes its consumer instances.</td>
+</tr>
+<tr>
+<td>Either</td>
+<td>Delete owned related-resource copies for the currently declared related-resource entries.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>This is destructive for a last ClusterBinding</strong>, including a CRD installed manually with <code>pullPolicy: None</code>. The cleanup path does not limit CRD deletion to schemas originally created by that binding.</p>
+<p>Current cleanup limits:</p>
+<ul>
+<li>If any other non-deleting binding anywhere lists the same API, cleanup skips that API as a whole. It does not calculate remaining namespace/Connection coverage. Overlapping bindings can therefore leave provider copies or consumer finalizers outside the remaining coverage.</li>
+<li>Instance cleanup is best-effort if credentials cannot be built or provider reads fail, provider copies may remain. Actual provider delete errors can still block cleanup.</li>
+<li>Unlike normal instance deletion, binding cleanup does not wait for every provider object's finalizers to finish after requesting deletion.</li>
+<li>Namespaces and heartbeat Leases are not removed. An unbound schema pulled only by <code>pullPolicy: All</code> is not automatically removed on Connection deletion.</li>
+<li>Editing <code>apis</code>, <code>connectionRef</code>, or related-resource entries is not a cleanup transaction for the previous spec. Remove old instances/copies deliberately before changing scope or provider.</li>
+</ul>
+<p>Back up resources, avoid overlapping ownership, and verify both sides after teardown.</p>
+<h3 id="delete-the-connection-last">Delete the Connection last</h3>
+<p>Keep the controller running and credentials valid throughout:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="True-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>consumer<span class="w"> </span>-n<span class="w"> </span>team-a<span class="w"> </span>delete<span class="w"> </span>bindings.core.kbind.io<span class="w"> </span>widgets<span class="w"> </span>--timeout<span class="o">=</span>120s
+</span><span id="True-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>consumer<span class="w"> </span>delete<span class="w"> </span>connection<span class="w"> </span>provider<span class="w"> </span>--timeout<span class="o">=</span>120s
+</span><span id="True-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>kubectl<span class="w"> </span>--context<span class="o">=</span>consumer<span class="w"> </span>-n<span class="w"> </span>kbind<span class="w"> </span>delete<span class="w"> </span>secret<span class="w"> </span>provider-kubeconfig
+</span></code></pre></div>
+<p>Use <code>delete clusterbinding</code> instead when that is what you created.</p>
+<p>A deleting Connection waits for <strong>all referencing bindings</strong> to disappear. It does not delete your explicit bindings, <code>Ready=False</code> with reason <code>DrainingBindings</code> means you must finish their teardown. A Connection with <code>autoBind: true</code> explicitly deletes its generated ClusterBinding as part of deletion.</p>
+<p>After references drain, the Connection releases its own cleanup finalizer and the credential Secret's finalizer, unless another active Connection references that Secret. Do not remove the konnector or the core CRDs before this completes.</p>
+<p>Use <code>kubectl</code> for unbinding, the v2 CLI has no unbind command. Cleanup is implemented by these controllers. For stuck teardown, see <a href="../troubleshooting/#deletion-is-stuck">Troubleshooting</a>.</p>
 
 
 
