@@ -4,11 +4,9 @@ on:
   push:
     branches:
       - main
-      - v2-next
   pull_request:
     branches:
       - main
-      - v2-next
 
 permissions:
   contents: read
