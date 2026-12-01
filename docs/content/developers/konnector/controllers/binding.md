@@ -94,4 +94,4 @@ Draining requests deletion only for owned provider copies, unless an instance us
 
 The overlap check is API-wide, not a comparison of namespaces or Connections. A last ClusterBinding can delete the consumer CRD even when it was externally installed. A namespaced Binding keeps the shared CRD. Read the [cleanup limits](../../../usage/synchronization.md#delete-a-binding) before changing overlapping bindings or relying on automatic pruning.
 
-Implementation: [binding reconcilers](https://github.com/kbind-dev/kbind/blob/v2-next/engine/binding/reconciler.go), [related resources](https://github.com/kbind-dev/kbind/blob/v2-next/engine/binding/related.go), and [cleanup](https://github.com/kbind-dev/kbind/blob/v2-next/engine/binding/cleanup.go).
+Implementation: [binding reconcilers](https://github.com/kbind-dev/kbind/blob/main/engine/binding/reconciler.go), [related resources](https://github.com/kbind-dev/kbind/blob/main/engine/binding/related.go), and [cleanup](https://github.com/kbind-dev/kbind/blob/main/engine/binding/cleanup.go).

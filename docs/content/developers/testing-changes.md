@@ -9,7 +9,7 @@ title: Testing Changes
 Use the v2 source branch rather than `main`, which still describes the 0.x implementation:
 
 ```bash
-git clone --branch v2-next https://github.com/kbind-dev/kbind.git
+git clone https://github.com/kbind-dev/kbind.git
 cd kbind
 make build
 make konnector backend bind
@@ -70,4 +70,4 @@ make helm-sync-crds
 
 This includes the core CRDs embedded by `pkg/konnectorinstall`, service CRDs in `pkg/servicecrds`, and both charts' copies. Run `make generate-docs` to refresh local API and CLI references.
 
-Release tags publish images and OCI Helm charts with explicit versions. Final tags also trigger CLI release artifacts, prerelease tags do not. See the [release procedure](https://github.com/kbind-dev/kbind/blob/v2-next/docs/RELEASING.md).
+Release tags publish images and OCI Helm charts with explicit versions. Final tags also trigger CLI release artifacts, prerelease tags do not. See the [release procedure](https://github.com/kbind-dev/kbind/blob/main/docs/RELEASING.md).

@@ -69,4 +69,4 @@ The chart forces leader election when `replicaCount > 1`. Outside the chart, ena
 
 See [Konnector configuration](../index.md) for chart values and consumer RBAC, and [troubleshooting](../../../usage/troubleshooting.md) for runtime status.
 
-Implementation: [process setup](https://github.com/kbind-dev/kbind/blob/v2-next/cmd/konnector/main.go) and [Connection provider](https://github.com/kbind-dev/kbind/blob/v2-next/engine/provider/connection_provider.go).
+Implementation: [process setup](https://github.com/kbind-dev/kbind/blob/main/cmd/konnector/main.go) and [Connection provider](https://github.com/kbind-dev/kbind/blob/main/engine/provider/connection_provider.go).

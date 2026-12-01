@@ -41,10 +41,8 @@ root redirect. The existing 0.x versions, `latest`, and custom domain
 stay in the `gh-pages` branch.
 
 The **Docs** workflow (`.github/workflows/docs-gen-and-push.yaml`)
-builds relevant pull requests without deployment. Pushes to `v2-next`
-or the temporary `docs-v2` preparation branch, and manual dispatches on
-those branches, can publish only in `kbind-dev/kbind` once the workflow
-is committed there. Forks build but
+builds relevant pull requests without deployment. Pushes to `main`
+and manual dispatches publish only in `kbind-dev/kbind`. Forks build but
 cannot publish to the canonical site. Publication shares the `Docs`
 concurrency group with the stable docs workflow and never force-pushes.
 

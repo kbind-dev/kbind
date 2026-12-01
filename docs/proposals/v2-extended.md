@@ -3,7 +3,7 @@
 * Status: **ACCEPTED, in implementation**
 * Authors: @mjudeikis
 * Date: 2026-06-10 (updated 2026-07-29 for the kbind rename + root-layout restructure)
-* Builds on: [v2-slim-core.md](v2-slim-core.md) (implemented on the `v2-next` branch)
+* Builds on: [v2-slim-core.md](v2-slim-core.md) (implemented, now on `main`)
 
 > **2026-07-29 update.** The slim core shipped under a new identity: the project is
 > **kbind** (`github.com/kbind-dev/kbind/v2`, API group `core.kbind.io`), the `v2/` prefix is

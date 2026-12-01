@@ -18,7 +18,7 @@ The `kubectl bind` plugin is the command-line interface for interacting with kbi
     Build and install from source using the Go version declared in `go.mod`:
 
     ```bash
-    git clone --branch v2-next https://github.com/kbind-dev/kbind.git
+    git clone https://github.com/kbind-dev/kbind.git
     cd kbind
     make bind
     mkdir -p "$HOME/.local/bin"

@@ -12,7 +12,7 @@ go run ./cmd/release -remote upstream -dry-run
 
 Only when ready to create and publish it, use the helper's `-push` option. The remote must point to the intended release repository.
 
-See the maintained [release procedure](https://github.com/kbind-dev/kbind/blob/v2-next/docs/RELEASING.md) for manual tags, final releases, and maintenance branches.
+See the maintained [release procedure](https://github.com/kbind-dev/kbind/blob/main/docs/RELEASING.md) for manual tags, final releases, and maintenance branches.
 
 ## Documentation
 

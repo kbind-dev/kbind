@@ -14,12 +14,13 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Command release computes and creates the next v2 release-candidate tag.
+// Command release computes and creates the next v2 release-candidate tags.
 //
 // It inspects the tags already present on an upstream remote, finds the highest
 // release candidate for the target version (default v2.0.0), and creates the
-// next one (e.g. v2.0.0-rc3 if rc2 is the highest upstream). Pushing the tag to
-// the remote triggers the Image workflow, so pushing is gated behind -push.
+// next one (e.g. v2.0.0-rc3 if rc2 is the highest upstream) together with the
+// matching sdk/ tag required by the nested sdk module. Pushing the tags to the
+// remote triggers the Image workflow, so pushing is gated behind -push.
 //
 // Usage:
 //
@@ -53,8 +54,8 @@ func newFlagSet(o *options) *flag.FlagSet {
 	fs := flag.NewFlagSet("release", flag.ContinueOnError)
 	fs.StringVar(&o.remote, "remote", "origin", "git remote to read existing tags from and push to")
 	fs.StringVar(&o.version, "version", "v2.0.0", "target GA version the release candidates lead up to")
-	fs.BoolVar(&o.push, "push", false, "push the created tag to the remote (triggers the Image workflow)")
-	fs.BoolVar(&o.dryRun, "dry-run", false, "only print the tag that would be created")
+	fs.BoolVar(&o.push, "push", false, "push the created tags to the remote (triggers the Image workflow)")
+	fs.BoolVar(&o.dryRun, "dry-run", false, "only print the tags that would be created")
 	return fs
 }
 
@@ -85,30 +86,37 @@ func run(ctx context.Context) error {
 	}
 
 	next := nextRC(o.version, tags)
-	fmt.Printf("remote %q: highest rc for %s -> next tag %s\n", o.remote, o.version, next)
+	// The nested sdk module needs its own sdk/-prefixed tag for go get to
+	// resolve github.com/kbind-dev/kbind/sdk/v2 at the same version.
+	create := []string{next, "sdk/" + next}
+	fmt.Printf("remote %q: highest rc for %s -> next tags %s\n", o.remote, o.version, strings.Join(create, ", "))
 
 	if o.dryRun {
 		return nil
 	}
 
-	if localTagExists(ctx, next) {
-		return fmt.Errorf("tag %s already exists locally; delete it first or bump the version", next)
+	for _, tag := range create {
+		if localTagExists(ctx, tag) {
+			return fmt.Errorf("tag %s already exists locally; delete it first or bump the version", tag)
+		}
 	}
 
-	if err := gitRun(ctx, "tag", "-a", next, "-m", next); err != nil {
-		return fmt.Errorf("creating tag %s: %w", next, err)
+	for _, tag := range create {
+		if err := gitRun(ctx, "tag", "-a", tag, "-m", tag); err != nil {
+			return fmt.Errorf("creating tag %s: %w", tag, err)
+		}
+		fmt.Printf("created annotated tag %s on HEAD\n", tag)
 	}
-	fmt.Printf("created annotated tag %s on HEAD\n", next)
 
 	if !o.push {
-		fmt.Printf("not pushed. To publish (triggers the Image workflow):\n\n    git push %s %s\n", o.remote, next)
+		fmt.Printf("not pushed. To publish (triggers the Image workflow):\n\n    git push %s %s\n", o.remote, strings.Join(create, " "))
 		return nil
 	}
 
-	if err := gitRun(ctx, "push", o.remote, next); err != nil {
-		return fmt.Errorf("pushing tag %s to %s: %w", next, o.remote, err)
+	if err := gitRun(ctx, append([]string{"push", o.remote}, create...)...); err != nil {
+		return fmt.Errorf("pushing tags to %s: %w", o.remote, err)
 	}
-	fmt.Printf("pushed %s to %s — the Image workflow will build ghcr.io/<owner>/konnector:%s\n", next, o.remote, next)
+	fmt.Printf("pushed %s to %s — the Image workflow will build ghcr.io/<owner>/konnector:%s\n", strings.Join(create, ", "), o.remote, next)
 	return nil
 }
 
