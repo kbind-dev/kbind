@@ -162,11 +162,10 @@ gh release create v2.0.1 --generate-notes
 
 ## Naming conventions
 
-Documentation publication is separate from binary releases. The
-[v2 preview publisher](README.md) deploys
-`v2` without moving `latest` or the site's default redirect, including
-when v2 release-candidate tags exist. Promoting v2 to the default docs
-requires a separate, explicit change.
+Documentation follows the release: pushes to `main` publish the `main`
+version, and final release tags publish the minor version (e.g. `v2.0`)
+and move the `latest` alias to it (see [docs/README.md](README.md)).
+Prerelease tags do not publish docs.
 
 | Kind             | Example        | Cut from        |
 |------------------|----------------|-----------------|
