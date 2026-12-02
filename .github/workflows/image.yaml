@@ -1,13 +1,16 @@
 name: Image
 
-# Build and push the konnector + backend images and Helm charts on tags:
-#   - tags v* -> ghcr.io/<owner>/konnector:<version>, ghcr.io/<owner>/backend:<version>
-#   - tags v* -> oci://ghcr.io/<owner>/charts/{konnector-v2,backend-v2}:<version>
-# No :latest or :<sha> tags — the image repo is shared with v1/main images.
+# Build and push the konnector + backend images and Helm charts:
+#   - tags v*      -> ghcr.io/<owner>/{konnector,backend}:<tag> (+ :latest on final releases)
+#   - tags v*      -> oci://ghcr.io/<owner>/charts/{konnector-v2,backend-v2}:<version>
+#   - main pushes  -> ghcr.io/<owner>/{konnector,backend}:main and :<sha>
+#   - main pushes  -> oci://ghcr.io/<owner>/charts/{konnector-v2,backend-v2}:0.0.0-<sha>
 on:
   push:
     tags:
       - 'v*'
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -31,14 +34,32 @@ jobs:
 
     # Multi-arch via in-Dockerfile cross-compile (builder pinned to
     # BUILDPLATFORM), so no QEMU is required.
+    # Final release tags also move :latest, main pushes get :main and :<sha>.
+    - name: Compute image tags
+      id: tags
+      run: |
+        if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+          tags="${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_REF_NAME}" != *-* ]]; then
+            tags="${tags} latest"
+          fi
+        else
+          tags="main ${GITHUB_SHA}"
+        fi
+        echo "tags=${tags}" >> "$GITHUB_OUTPUT"
+
     - name: Build and push
       run: |
         owner="$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
         for target in konnector backend; do
+          tag_args=""
+          for tag in ${{ steps.tags.outputs.tags }}; do
+            tag_args="${tag_args} --tag ghcr.io/${owner}/${target}:${tag}"
+          done
           docker buildx build \
             --platform linux/amd64,linux/arm64 \
             --target "${target}" \
-            --tag "ghcr.io/${owner}/${target}:${GITHUB_REF_NAME}" \
+            ${tag_args} \
             --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
             --label "org.opencontainers.image.revision=${{ github.sha }}" \
             --label "org.opencontainers.image.title=${target}" \
@@ -60,11 +81,18 @@ jobs:
     - name: Log in to GHCR for Helm
       run: echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io --username ${{ github.actor }} --password-stdin
 
-    - name: Version from tag
+    - name: Chart version
       id: v
-      run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+      run: |
+        if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+          echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          echo "image_version=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+        else
+          echo "version=0.0.0-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+          echo "image_version=${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+        fi
 
     - name: Package and push Helm charts (OCI)
       run: |
         owner="$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
-        make helm-push VERSION=${{ steps.v.outputs.version }} HELM_REPO="ghcr.io/${owner}/charts"
+        make helm-push VERSION=${{ steps.v.outputs.version }} IMAGE_VERSION=${{ steps.v.outputs.image_version }} HELM_REPO="ghcr.io/${owner}/charts"
