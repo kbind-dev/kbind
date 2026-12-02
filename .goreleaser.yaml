@@ -1,6 +1,7 @@
 # goreleaser config for the bind CLI (pinned to goreleaser v2.5.x in CI).
 # Archives carry the binary as kubectl-bind for the krew "bind" plugin;
-# krew-release-bot (not goreleaser's krews) PRs upstream krew-index.
+# krews below pushes the manifest to the custom kbind-dev/krew-index, and
+# krew-release-bot PRs the central kubernetes-sigs/krew-index.
 version: 2
 
 project_name: bind
@@ -48,3 +49,30 @@ snapshot:
 
 changelog:
   use: github-native
+
+# Push the rendered "bind" manifest to the project's custom krew index
+# (kbind-dev/krew-index) on final releases, as v1 did. The central
+# kubernetes-sigs/krew-index is updated separately by krew-release-bot.
+krews:
+  - name: bind
+    ids:
+      - bind
+    repository:
+      owner: kbind-dev
+      name: krew-index
+      token: "{{ .Env.KREW_GITHUB_TOKEN }}"
+    commit_msg_template: "Krew manifest update for kbind version {{ .Tag }}"
+    homepage: https://github.com/kbind-dev/kbind
+    short_description: Bind a service provider's APIs into your cluster
+    description: |
+      bind binds APIs exported by a provider cluster into your cluster:
+      log in to a provider's gateway, browse its catalog, and bind a service.
+      The result is a one-apply bundle (Secret + Connection + ClusterBinding)
+      consumed by the konnector, the only component that runs on your side.
+    caveats: |
+      Typical flow:
+        kubectl bind login https://provider.example.com
+        kubectl bind connect            # install the konnector
+        kubectl bind catalog
+        kubectl bind export <name>      # or: export <name> -o yaml (GitOps)
+    skip_upload: auto
