@@ -2550,6 +2550,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#kbind-v2-migrating-from-0x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kbind v2: Migrating from 0.x
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#kbind-v2-from-core-sync-to-service-onboarding" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2642,6 +2653,52 @@
       <header class="md-typeset">
         <h1 id="2026">2026</h1>
       </header>
+      
+        <article class="md-post md-post--excerpt">
+  <header class="md-post__header">
+    
+      <nav class="md-post__authors md-typeset">
+        
+          <span class="md-author">
+            <img src="https://avatars.githubusercontent.com/u/24735571?v=4" alt="Olalekan Odukoya">
+          </span>
+        
+      </nav>
+    
+    <div class="md-post__meta md-meta">
+      <ul class="md-meta__list">
+        <li class="md-meta__item">
+          <time datetime="2026-12-04 00:00:00+00:00">December 4, 2026</time></li>
+        
+        
+          
+          <li class="md-meta__item">
+            
+              6 min read
+            
+          </li>
+        
+        
+      </ul>
+      
+    </div>
+  </header>
+  <div class="md-post__content md-typeset">
+    <h2 id="kbind-v2-migrating-from-0x"><a class="toclink" href="../../2026/12/04/kbind-v2-migrating-from-0x/">kbind v2: Migrating from 0.x</a></h2>
+<p><em>Part 3: Move an existing 0.x deployment to v2 without breaking active consumers.</em></p>
+<p>In <a href="../../2026/11/24/kbind-v2-getting-started/">Part 1</a>, we connected two clusters directly with the v2 core. In <a href="../../2026/11/26/kbind-v2-service-onboarding/">Part 2</a>, we added the optional backend to publish offerings, authenticate consumers, and issue credentials. Both articles started from fresh clusters.</p>
+<p>If you already run a 0.x <code>kube-bind</code> deployment, moving to v2 is not a version bump or a Helm upgrade. v2 introduces new API groups, a simpler synchronization model, and a different binding protocol. This article walks through how to audit an existing 0.x setup, run v2 alongside it safely, translate your manifests, and retire the old bindings cleanly.</p>
+
+    
+      <nav class="md-post__action">
+        <a href="../../2026/12/04/kbind-v2-migrating-from-0x/">
+          Continue reading
+        </a>
+      </nav>
+    
+    
+  </div>
+</article>
       
         <article class="md-post md-post--excerpt">
   <header class="md-post__header">
