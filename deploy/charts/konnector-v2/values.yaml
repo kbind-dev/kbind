@@ -61,6 +61,39 @@ hostAliases: []
 #   hostnames:
 #     - kcp.api.portal.localhost
 
+# Init containers added to the konnector Pod. Set restartPolicy: Always to run
+# one as a native sidecar, e.g. to refresh a provider token that the
+# Connection's kubeconfig reads through tokenFile. Init containers do not
+# inherit .Values.securityContext; set their own.
+initContainers: []
+# Example:
+# - name: provider-token
+#   image: example.com/token-refresher:1.0.0
+#   restartPolicy: Always
+#   args: ["--output", "/var/run/kbind/token"]
+#   securityContext:
+#     allowPrivilegeEscalation: false
+#     capabilities:
+#       drop: [ALL]
+#     readOnlyRootFilesystem: true
+#   volumeMounts:
+#     - name: provider-token
+#       mountPath: /var/run/kbind
+
+# Volumes added to the konnector Pod.
+extraVolumes: []
+# Example:
+# - name: provider-token
+#   emptyDir:
+#     medium: Memory
+
+# Volume mounts added to the konnector container.
+extraVolumeMounts: []
+# Example:
+# - name: provider-token
+#   mountPath: /var/run/kbind
+#   readOnly: true
+
 podAnnotations: {}
 podLabels: {}
 
