@@ -76,6 +76,17 @@ securityContext:
     drop:
       - ALL
 
+# Init containers for the konnector Pod. A native sidecar (restartPolicy:
+# Always) can keep a file the konnector reads current, such as the token a
+# provider kubeconfig's tokenFile names.
+initContainers: []
+
+# Extra volumes for the konnector Pod.
+extraVolumes: []
+
+# Extra volume mounts for the konnector container.
+extraVolumeMounts: []
+
 nodeSelector: {}
 tolerations: []
 affinity: {}
