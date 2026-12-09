@@ -19,8 +19,10 @@ The same workflow publishes `konnector-v2` and `backend-v2` OCI Helm charts
 under `oci://ghcr.io/<owner>/charts`. Their chart version drops the leading
 `v`, while `appVersion` retains it to select the matching image tag.
 
-There is no `:latest` or `:<sha>` tag, the image registry is shared with the
-0.x/`v1` images, so only the exact version tag is published.
+Final release tags also move the `:latest` image tag. Pushes to `main`
+publish development images tagged `:main` and `:<sha>`, plus matching dev
+charts versioned `0.0.0-<sha>` (their `appVersion` pins the `<sha>` image).
+Prerelease tags publish only the exact version tag.
 
 The [CLI workflow](../.github/workflows/cli.yaml) publishes CLI archives and
 updates krew only for final tags. Prerelease users must build the CLI from
