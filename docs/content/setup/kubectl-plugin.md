@@ -11,11 +11,19 @@ The `kubectl bind` plugin is the command-line interface for interacting with kbi
 
 === "Krew"
 
-    [Krew](https://krew.sigs.k8s.io/) installs released versions of the plugin, not this unreleased v2 preview. Use **Manual Build** for this preview rather than installing a 0.x release.
+    Install [Krew](https://krew.sigs.k8s.io/docs/user-guide/setup/install/) first, then add the project's [custom plugin index](https://github.com/kbind-dev/krew-index) and install the v2 plugin:
+
+    ```bash
+    kubectl krew index add kbind https://github.com/kbind-dev/krew-index.git
+    kubectl krew install kbind/bind
+    kubectl bind --version
+    ```
+
+    This installs the released v2 CLI from the kbind index. For an existing v0.x installation, see [Moving from 0.x](../usage/migration.md) before migrating your deployments.
 
 === "Manual Build"
 
-    Build and install from source using the Go version declared in `go.mod`:
+    To build the development version from source, use the Go version declared in `go.mod`:
 
     ```bash
     git clone https://github.com/kbind-dev/kbind.git
@@ -31,7 +39,7 @@ The `kubectl bind` plugin is the command-line interface for interacting with kbi
 
 === "Binary Download"
 
-    Published CLI archives are available on the [releases page](https://github.com/kbind-dev/kbind/releases). Choose a v2 release explicitly, not the latest 0.x release. For this unreleased branch, use **Manual Build**.
+    Published CLI archives and checksums are available on the [releases page](https://github.com/kbind-dev/kbind/releases). Choose a v2 release for your operating system and architecture. Verify its checksum before extracting the archive.
 
     After extracting an archive for your operating system and architecture, install its `kubectl-bind` binary:
 
@@ -58,7 +66,7 @@ See the [CLI reference](../reference/cli/index.md) for all commands and the [cat
 
 ## Quick Start
 
-1. Build and install the v2 plugin using **Manual Build**.
+1. Install the v2 plugin using **Krew** or **Binary Download** above. For development, use **Manual Build**.
 2. Install the consumer konnector using the [Helm guide](helm.md).
 3. Log in to your provider with `kubectl bind login <server-url>`.
 4. Browse with `kubectl bind catalog` and bind an Export with `kubectl bind export <name>`.
