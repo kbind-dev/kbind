@@ -2635,42 +2635,47 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Krew</label><label for="__tabbed_1_2">Manual Build</label><label for="__tabbed_1_3">Binary Download</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><a href="https://krew.sigs.k8s.io/">Krew</a> installs released versions of the plugin, not this unreleased v2 preview. Use <strong>Manual Build</strong> for this preview rather than installing a 0.x release.</p>
+<p>Install <a href="https://krew.sigs.k8s.io/docs/user-guide/setup/install/">Krew</a> first, then add the project's <a href="https://github.com/kbind-dev/krew-index">custom plugin index</a> and install the v2 plugin:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="True-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kubectl<span class="w"> </span>krew<span class="w"> </span>index<span class="w"> </span>add<span class="w"> </span>kbind<span class="w"> </span>https://github.com/kbind-dev/krew-index.git
+</span><span id="True-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>kubectl<span class="w"> </span>krew<span class="w"> </span>install<span class="w"> </span>kbind/bind
+</span><span id="True-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>kubectl<span class="w"> </span><span class="nb">bind</span><span class="w"> </span>--version
+</span></code></pre></div>
+<p>This installs the released v2 CLI from the kbind index. For an existing v0.x installation, see <a href="../../usage/migration/">Moving from 0.x</a> before migrating your deployments.</p>
 </div>
 <div class="tabbed-block">
-<p>Build and install from source using the Go version declared in <code>go.mod</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="True-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/kbind-dev/kbind.git
-</span><span id="True-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>kbind
-</span><span id="True-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>make<span class="w"> </span><span class="nb">bind</span>
-</span><span id="True-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin"</span>
-</span><span id="True-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>install<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>bin/bind<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin/kubectl-bind"</span>
-</span><span id="True-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
-</span><span id="True-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>kubectl<span class="w"> </span><span class="nb">bind</span><span class="w"> </span>--help
+<p>To build the development version from source, use the Go version declared in <code>go.mod</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="True-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/kbind-dev/kbind.git
+</span><span id="True-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>kbind
+</span><span id="True-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>make<span class="w"> </span><span class="nb">bind</span>
+</span><span id="True-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin"</span>
+</span><span id="True-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>install<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>bin/bind<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin/kubectl-bind"</span>
+</span><span id="True-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+</span><span id="True-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>kubectl<span class="w"> </span><span class="nb">bind</span><span class="w"> </span>--help
 </span></code></pre></div>
 <p>Keep <code>$HOME/.local/bin</code> on your shell's <code>PATH</code>. Installing the build output as <code>kubectl-bind</code> makes it available as <code>kubectl bind</code>.</p>
 </div>
 <div class="tabbed-block">
-<p>Published CLI archives are available on the <a href="https://github.com/kbind-dev/kbind/releases">releases page</a>. Choose a v2 release explicitly, not the latest 0.x release. For this unreleased branch, use <strong>Manual Build</strong>.</p>
+<p>Published CLI archives and checksums are available on the <a href="https://github.com/kbind-dev/kbind/releases">releases page</a>. Choose a v2 release for your operating system and architecture. Verify its checksum before extracting the archive.</p>
 <p>After extracting an archive for your operating system and architecture, install its <code>kubectl-bind</code> binary:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="True-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin"</span>
-</span><span id="True-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>install<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>kubectl-bind<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin/kubectl-bind"</span>
-</span><span id="True-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="True-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin"</span>
+</span><span id="True-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>install<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>kubectl-bind<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin/kubectl-bind"</span>
+</span><span id="True-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
 <h2 id="basic-usage">Basic Usage</h2>
 <p>With the <a href="../helm/">v2 konnector installed</a> in your consumer cluster:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="True-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>kubectl<span class="w"> </span><span class="nb">bind</span><span class="w"> </span>login<span class="w"> </span>https://my-kube-bind-server.example.com
-</span><span id="True-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>kubectl<span class="w"> </span><span class="nb">bind</span><span class="w"> </span>catalog
-</span><span id="True-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>kubectl<span class="w"> </span><span class="nb">bind</span><span class="w"> </span><span class="nb">export</span><span class="w"> </span>widgets<span class="w"> </span>--kubeconfig<span class="o">=</span>./consumer.kubeconfig<span class="w"> </span>--install-konnector<span class="o">=</span><span class="nb">false</span>
-</span><span id="True-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>kubectl<span class="w"> </span>--kubeconfig<span class="o">=</span>./consumer.kubeconfig<span class="w"> </span>get<span class="w"> </span>connections,clusterbindings
+<div class="language-bash highlight"><pre><span></span><code><span id="True-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>kubectl<span class="w"> </span><span class="nb">bind</span><span class="w"> </span>login<span class="w"> </span>https://my-kube-bind-server.example.com
+</span><span id="True-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>kubectl<span class="w"> </span><span class="nb">bind</span><span class="w"> </span>catalog
+</span><span id="True-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>kubectl<span class="w"> </span><span class="nb">bind</span><span class="w"> </span><span class="nb">export</span><span class="w"> </span>widgets<span class="w"> </span>--kubeconfig<span class="o">=</span>./consumer.kubeconfig<span class="w"> </span>--install-konnector<span class="o">=</span><span class="nb">false</span>
+</span><span id="True-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>kubectl<span class="w"> </span>--kubeconfig<span class="o">=</span>./consumer.kubeconfig<span class="w"> </span>get<span class="w"> </span>connections,clusterbindings
 </span></code></pre></div>
 <p>Replace <code>widgets</code> with an Export from the catalog. To use the Web UI, open the provider URL in your browser. In v2, binding uses <code>export &lt;name&gt;</code> rather than bare <code>kubectl bind</code>.</p>
 <p>See the <a href="../../reference/cli/">CLI reference</a> for all commands and the <a href="../../usage/catalog/">catalog guide</a> for sessions, credentials, and bundle handling.</p>
 <h2 id="quick-start">Quick Start</h2>
 <ol>
-<li>Build and install the v2 plugin using <strong>Manual Build</strong>.</li>
+<li>Install the v2 plugin using <strong>Krew</strong> or <strong>Binary Download</strong> above. For development, use <strong>Manual Build</strong>.</li>
 <li>Install the consumer konnector using the <a href="../helm/">Helm guide</a>.</li>
 <li>Log in to your provider with <code>kubectl bind login &lt;server-url&gt;</code>.</li>
 <li>Browse with <code>kubectl bind catalog</code> and bind an Export with <code>kubectl bind export &lt;name&gt;</code>.</li>
