@@ -44,13 +44,14 @@ reproducible by hand: binding returns a one-apply YAML bundle that a plain
   kubectl bind connect                 # install the konnector
   kubectl bind catalog
   kubectl bind export mangodb          # bind a service
-  kubectl bind export mangodb -o yaml  # GitOps mode: print, don't apply`,
+  kubectl bind export mangodb -o yaml  # GitOps mode: print, don't apply
+  kubectl bind migrate -f old.yaml     # convert 0.x manifests to v2`,
 		Version:       Version,
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
 	root.PersistentFlags().StringVar(&serverFlag, "server", "", "gateway base URL (default: the last login)")
-	root.AddCommand(newLoginCmd(), newConnectCmd(), newCatalogCmd(), newExportCmd(), newClustersCmd(), newInstancesCmd())
+	root.AddCommand(newLoginCmd(), newConnectCmd(), newCatalogCmd(), newExportCmd(), newClustersCmd(), newInstancesCmd(), newMigrateCmd())
 	return root
 }
 
